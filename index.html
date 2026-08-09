@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude + AI for Business Owners — Workshop Slides (Attendee Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --purple: #D35C37;
+      --purple-light: #B84A2A;
+      --coral: #D35C37;
+      --coral-dark: #B84A2A;
+      --coral-soft: #FFF3E8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --orange: #f59e0b;
+      --blue: #3b82f6;
+      --text: #1A1A1A;
+      --text-light: #525252;
+      --text-muted: #737373;
+      --bg: #FAF9F5;
+      --card-bg: #F0EDE4;
+      --border: #E5E3DC;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== SLIDE SYSTEM ===== */
+    .slide {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 48px 64px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .slide.active { display: flex; }
+    .slide.left { text-align: left; align-items: flex-start; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      bottom: 24px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      z-index: 100;
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .nav-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--purple); color: var(--purple); }
+    .nav-counter {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(56px, 7.5vw, 104px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 400;
+      color: var(--text-light);
+      line-height: 1.45;
+    }
+    .big-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(44px, 6vw, 84px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+    .medium-text {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text-light);
+    }
+    .small-text {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(18px, 1.8vw, 22px);
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .purple { color: var(--purple); }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .bold { font-weight: 700; color: var(--text); }
+    .label {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(14px, 1.3vw, 17px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--purple);
+      margin-bottom: 18px;
+    }
+
+    /* ===== COMPONENTS ===== */
+    .card-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 32px;
+      width: 100%;
+      max-width: 900px;
+    }
+    .card {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .card-icon { font-size: clamp(44px, 4vw, 56px); margin-bottom: 16px; }
+    .card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p { font-family: 'Inter', sans-serif; font-size: clamp(16px, 1.5vw, 20px); color: var(--text-muted); line-height: 1.5; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(24px, 2.6vw, 36px);
+      font-weight: 500;
+      padding: 14px 0;
+      text-align: left;
+      line-height: 1.35;
+    }
+    .list-icon { font-size: clamp(28px, 2.8vw, 38px); flex-shrink: 0; }
+
+    /* ===== HERMES ENHANCED SECTION ===== */
+    .hermes-slide {
+      background: radial-gradient(circle at 15% 10%, rgba(211,92,55,0.22), transparent 30%),
+                  radial-gradient(circle at 85% 20%, rgba(59,130,246,0.22), transparent 32%),
+                  linear-gradient(135deg, #09090b 0%, #171717 48%, #2a120c 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hermes-slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black, transparent 80%);
+      pointer-events: none;
+    }
+    .hermes-kicker { font-family: 'Inter', sans-serif; color: #ffb199; text-transform: uppercase; letter-spacing: 4px; font-size: 15px; font-weight: 900; margin-bottom: 18px; }
+    .hermes-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(52px, 7vw, 98px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 900; max-width: 980px; }
+    .hermes-sub { color: rgba(255,255,255,0.78); font-size: clamp(22px, 2.4vw, 34px); line-height: 1.35; margin-top: 22px; max-width: 900px; }
+    .hermes-accent { color: #ff8a61; }
+    .hermes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 980px; margin-top: 30px; }
+    .hermes-card { position: relative; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 24px 70px rgba(0,0,0,0.28); border-radius: 24px; padding: 24px; text-align: left; backdrop-filter: blur(12px); }
+    .hermes-card h3 { font-family: 'Newsreader', Georgia, serif; font-size: 30px; margin-bottom: 8px; color: #fff; }
+    .hermes-card p, .hermes-card li { color: rgba(255,255,255,0.78); font-size: 18.5px; line-height: 1.48; }
+    .hermes-icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; margin-bottom: 18px; background: linear-gradient(135deg, #ff8a61, #f97316); box-shadow: 0 10px 30px rgba(249,115,22,0.35); }
+    .phone-mock { width: 330px; min-height: 530px; background: #050505; border: 10px solid #27272a; border-radius: 42px; padding: 22px 18px; box-shadow: 0 30px 90px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.1); }
+    .bubble { border-radius: 20px; padding: 14px 16px; margin: 12px 0; font-size: 16px; line-height: 1.35; text-align: left; }
+    .bubble.user { background: #2b65f6; color: #fff; margin-left: 28px; }
+    .bubble.bot { background: #1f2937; color: rgba(255,255,255,0.9); margin-right: 28px; }
+    .voice-wave { display: flex; align-items: center; gap: 5px; padding: 10px 0; }
+    .voice-wave span { width: 6px; border-radius: 99px; background: #22c55e; display: inline-block; }
+    .voice-wave span:nth-child(1){height:14px}.voice-wave span:nth-child(2){height:28px}.voice-wave span:nth-child(3){height:18px}.voice-wave span:nth-child(4){height:38px}.voice-wave span:nth-child(5){height:22px}.voice-wave span:nth-child(6){height:31px}.voice-wave span:nth-child(7){height:16px}
+    .hermes-flow { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 980px; margin-top: 34px; }
+    .flow-step { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 22px 18px; width: 205px; min-height: 150px; text-align: center; }
+    .flow-step strong { display:block; font-size: 21px; color: #fff; margin: 8px 0; }
+    .flow-step span { font-size: 42px; }
+    .flow-arrow { color: #ff8a61; font-size: 42px; font-weight: 900; }
+    .demo-command { font-family: 'Consolas', monospace; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 18px 20px; color: #d4ffdf; font-size: 21px; text-align: left; max-width: 900px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04); }
+    .compare-dark { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; width:100%; margin-top:28px; }
+    .compare-dark .col { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15); border-radius: 22px; padding: 22px; text-align:left; }
+    .compare-dark .winner { background: linear-gradient(135deg, rgba(211,92,55,0.36), rgba(249,115,22,0.14)); border-color: rgba(255,138,97,0.7); transform: scale(1.03); }
+    .proof-pill { display: inline-flex; align-items:center; gap:8px; border-radius: 999px; padding: 10px 16px; background: rgba(34,197,94,0.16); color:#bbf7d0; border:1px solid rgba(34,197,94,0.3); font-weight:800; margin: 6px; font-size: 15px; }
+    .dashboard { width: 100%; max-width: 940px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.16); border-radius: 28px; padding: 22px; box-shadow: 0 28px 90px rgba(0,0,0,0.35); }
+    .dash-bar { display:flex; gap:8px; margin-bottom:18px; }.dash-dot{width:12px;height:12px;border-radius:50%;background:#ef4444}.dash-dot:nth-child(2){background:#f59e0b}.dash-dot:nth-child(3){background:#22c55e}
+    .dash-row { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px; }.dash-tile { border-radius:18px; padding:18px; background:rgba(255,255,255,0.08); min-height:120px; text-align:left; }
+    .dash-tile b { font-size:24px; color:#fff; display:block; margin-bottom:6px; }.dash-tile small { color:rgba(255,255,255,0.65); font-size:14px; line-height:1.35; }
+
+
+    .compare-row {
+      display: flex;
+      gap: 32px;
+      width: 100%;
+      max-width: 800px;
+      margin-top: 24px;
+    }
+    .compare-col {
+      flex: 1;
+      padding: 24px;
+      border-radius: 16px;
+      text-align: left;
+    }
+    .compare-col h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .compare-col li {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(18px, 1.8vw, 24px);
+      line-height: 1.8;
+      list-style: none;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .prompt-box {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px 90px 24px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(18px, 1.7vw, 22px);
+      line-height: 1.6;
+      color: var(--text);
+      text-align: left;
+      max-width: 820px;
+      margin-top: 24px;
+      border-left: 5px solid var(--purple);
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+      z-index: 10;
+    }
+    .copy-btn:hover { background: #6622cc; }
+    .copy-btn.copied { background: var(--green); }
+
+    .img-showcase {
+      max-width: 700px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin-top: 24px;
+    }
+
+    .org-chart { margin-top: 20px; text-align: center; }
+    .ceo-circle {
+      display: inline-flex;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: var(--purple);
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 20px rgba(211, 92, 55, 0.3);
+    }
+    .team-row {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 32px;
+    }
+    .team-member { text-align: center; }
+    .team-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin: 0 auto 10px;
+    }
+    .team-label { font-size: 16px; font-weight: 700; color: var(--text); }
+    .team-sub { font-size: 13px; color: var(--text-muted); }
+    .connector {
+      width: 3px; height: 32px;
+      background: var(--border);
+      margin: 10px auto;
+    }
+    .connector-h {
+      width: 70%;
+      height: 3px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    /* ===== SPEAKER NOTES ===== */
+    .speaker-note {
+      position: fixed;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fffbe6;
+      border: 1px solid #f0d860;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #8a6d00;
+      max-width: 600px;
+      text-align: center;
+      display: none;
+      z-index: 99;
+    }
+    body.show-notes .speaker-note { display: block; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 85vw;
+      max-height: 75vh;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+    .lightbox-caption {
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      margin-top: 16px;
+      text-align: center;
+      max-width: 600px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+      font-family: sans-serif;
+      line-height: 1;
+    }
+    .gallery-img, .slide img {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery-img:hover, .slide img:hover {
+      transform: scale(1.03);
+    }
+
+    /* ===== TRY IT BREAK SLIDES ===== */
+    .try-it-icon {
+      width: 80px; height: 80px;
+      background: var(--purple);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 20px;
+      animation: tryPulse 2s ease-in-out infinite;
+    }
+    @keyframes tryPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211,92,55,0.3); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(211,92,55,0); }
+    }
+
+    /* ===== STACK OFFER SLIDE ===== */
+    .stack-item {
+      animation: stackReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      margin-bottom: 8px;
+    }
+    @keyframes stackReveal {
+      from { opacity: 0; transform: translateX(-30px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .stack-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      gap: 16px;
+    }
+    .stack-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+    .stack-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+      width: 44px;
+      text-align: center;
+    }
+    .stack-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .stack-desc {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+    .stack-value {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--purple);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== PROOF MODAL (click a claim to see the real thing) ===== */
+    .proof-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      animation: proofFadeIn 0.2s ease;
+    }
+    .proof-modal.open { display: flex; }
+    @keyframes proofFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .proof-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .proof-card {
+      position: relative;
+      background: var(--bg);
+      border-radius: 20px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      overflow: auto;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+      animation: proofPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes proofPop { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .proof-intro {
+      padding: 32px 36px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .proof-intro h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(28px, 2.8vw, 38px);
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+    .proof-intro p {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-light);
+      font-size: clamp(15px, 1.4vw, 17px);
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+    .proof-item + .proof-item { border-top: 1px solid var(--border); }
+    .proof-item .proof-preview {
+      border-radius: 0;
+    }
+    .proof-preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      background: var(--card-bg);
+    }
+    .proof-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .proof-body { padding: 28px 36px 32px; text-align: left; }
+    .proof-label {
+      color: var(--coral);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+    .proof-body h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(26px, 2.6vw, 36px);
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+    .proof-body p {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-light);
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .proof-visit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      background: var(--coral);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 100px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .proof-visit:hover {
+      background: var(--coral-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(211, 92, 55, 0.3);
+    }
+    .proof-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 22px;
+      font-weight: 300;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all 0.15s;
+    }
+    .proof-close:hover { background: #fff; transform: scale(1.05); }
+
+    /* ===== BUSINESS CARDS (slide 23) ===== */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .biz-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .biz-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(211, 92, 55, 0.08);
+      border-color: rgba(211, 92, 55, 0.3);
+    }
+    .biz-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: clamp(11px, 0.9vw, 13px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 6px;
+    }
+    .biz-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(22px, 2.1vw, 30px);
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .biz-tagline {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      color: var(--text-light);
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .biz-list { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+    .claim {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(14px, 1.2vw, 17px);
+      line-height: 1.3;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .claim:hover {
+      background: var(--coral-soft);
+      transform: translateX(2px);
+    }
+    .claim:hover .claim-text { color: var(--coral-dark); }
+    .claim-check {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      border: 2px solid var(--coral);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 13px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .claim:hover .claim-check { background: var(--coral); color: #fff; }
+    .claim strong { font-weight: 700; color: var(--text); }
+    .claim:hover strong { color: var(--coral-dark); }
+
+    /* ===== AGENDA (Slide 9) ===== */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      max-width: 1200px;
+      width: 100%;
+      text-align: left;
+    }
+    .agenda-row {
+      display: grid;
+      grid-template-columns: clamp(130px, 13vw, 170px) 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .agenda-time {
+      background: #1A1A1A;
+      color: #FFF3E8;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: clamp(12px, 1.1vw, 15px);
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .agenda-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 16px;
+    }
+    .agenda-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(16px, 1.55vw, 20px);
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .agenda-subtitle {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      color: var(--coral);
+      font-size: clamp(12px, 1.1vw, 14px);
+      margin-top: 1px;
+      line-height: 1.15;
+    }
+    .agenda-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(11px, 1vw, 13px);
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    /* ===== BLACKOUT (press B or . on presenter remote) ===== */
+    body.blackout::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+    }
+
+    /* ===== HERO SLIDE (Slide 1) — Claude palette ===== */
+    .hero-slide {
+      background: #FAF9F5;
+      overflow: hidden;
+      padding: 0 !important;
+    }
+    .hero-slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 1000px 700px at 22% 28%, rgba(211, 92, 55, 0.14), transparent 65%),
+        radial-gradient(ellipse 800px 600px at 80% 75%, rgba(255, 243, 232, 0.9), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: heroFloat 16s ease-in-out infinite;
+    }
+    .hero-orb-1 {
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, #D35C37 0%, transparent 65%);
+      top: -160px; left: -140px;
+      opacity: 0.32;
+    }
+    .hero-orb-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #FFF3E8 0%, transparent 65%);
+      bottom: -140px; right: -100px;
+      animation-delay: -8s;
+      opacity: 0.95;
+    }
+    .hero-orb-3 {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #B84A2A 0%, transparent 65%);
+      top: 45%; right: 14%;
+      animation-delay: -4s;
+      opacity: 0.14;
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, -40px) scale(1.1); }
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(184, 74, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 74, 42, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
+      mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 80px;
+      max-width: 1200px;
+      animation: heroFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-caveat {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(26px, 2.6vw, 36px);
+      font-weight: 700;
+      color: #D35C37;
+      transform: rotate(-4deg);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(211, 92, 55, 0.28);
+      border-radius: 100px;
+      padding: 11px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #B84A2A;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 30px rgba(211, 92, 55, 0.1), inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #D35C37;
+      box-shadow: 0 0 10px #D35C37, 0 0 20px rgba(211, 92, 55, 0.4);
+      animation: heroPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes heroPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(58px, 8.2vw, 116px);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: #1A1A1A;
+      margin-bottom: 28px;
+    }
+    .hero-title-accent {
+      display: block;
+      margin-top: 6px;
+      font-style: italic;
+      font-weight: 500;
+      color: #D35C37;
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(17px, 1.7vw, 21px);
+      font-weight: 500;
+      color: #525252;
+      letter-spacing: 0.2px;
+      margin-top: 8px;
+    }
+    .hero-subtitle .hero-dot {
+      display: inline-block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #D35C37;
+      margin: 0 14px;
+      vertical-align: middle;
+    }
+
+    /* ===== STATIC STYLE B OPENING ===== */
+    .static-art-slide {
+      animation: none !important;
+      background: #f7f2e8;
+    }
+    .static-art-slide > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  
+
+/* ===== Mobile reading mode added for phone viewing ===== */
+@media (max-width: 720px), (pointer: coarse) and (orientation: portrait) {
+  html, body { width: 100%; height: 100dvh; overflow: hidden; }
+  body { touch-action: manipulation; }
+  .slide {
+    position: absolute;
+    inset: 0;
+    min-height: 100dvh;
+    height: 100dvh;
+    width: 100vw;
+    padding: 18px 16px 86px !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+  }
+  .slide.left { align-items: flex-start !important; text-align: left !important; }
+  .slide[style*="padding: 0"] {
+    padding: 10px 8px 82px !important;
+    justify-content: center !important;
+    background: #111;
+  }
+  .slide > img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 102px) !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(0,0,0,.18);
+  }
+  .gallery-img:hover, .slide img:hover { transform: none !important; }
+  .title { font-size: clamp(34px, 12vw, 52px) !important; line-height: 1.02 !important; }
+  .big-text { font-size: clamp(29px, 9vw, 46px) !important; line-height: 1.08 !important; }
+  .medium-text { font-size: clamp(21px, 6.8vw, 32px) !important; line-height: 1.22 !important; }
+  .subtitle { font-size: clamp(17px, 5vw, 24px) !important; line-height: 1.35 !important; }
+  .small-text, .card p, .compare-col li, .hermes-card p, .hermes-card li, .proof-body p { font-size: clamp(14px, 4.2vw, 18px) !important; line-height: 1.45 !important; }
+  .label, .hermes-kicker { font-size: 12px !important; letter-spacing: 2px !important; margin-bottom: 10px !important; }
+  .hermes-title { font-size: clamp(34px, 11vw, 54px) !important; line-height: 1.02 !important; max-width: 100% !important; }
+  .hermes-sub { font-size: clamp(16px, 5vw, 24px) !important; margin-top: 12px !important; }
+  .card-row, .compare-row, .team-row, .hermes-flow { flex-direction: column !important; gap: 12px !important; width: 100% !important; margin-top: 16px !important; }
+  .card, .compare-col, .flow-step, .hermes-card, .dash-tile { width: 100% !important; max-width: 100% !important; padding: 16px !important; border-radius: 16px !important; }
+  .card h3, .compare-col h3, .hermes-card h3 { font-size: clamp(21px, 6vw, 28px) !important; }
+  .hermes-grid, .compare-dark, .dash-row { grid-template-columns: 1fr !important; gap: 12px !important; width: 100% !important; margin-top: 16px !important; }
+  .hermes-slide { overflow-y: auto !important; }
+  .phone-mock { width: min(100%, 315px) !important; min-height: auto !important; padding: 18px 14px !important; border-radius: 34px !important; }
+  .bubble { font-size: 14px !important; }
+  .flow-arrow { transform: rotate(90deg); font-size: 28px !important; }
+  .prompt-box { width: 100% !important; max-width: 100% !important; padding: 46px 14px 14px !important; font-size: 14px !important; overflow-wrap: break-word; }
+  .copy-btn { left: 12px !important; right: auto !important; top: 10px !important; min-height: 34px; }
+  .list-item { font-size: clamp(18px, 5.4vw, 25px) !important; gap: 10px !important; padding: 8px 0 !important; }
+  .list-icon { font-size: 24px !important; }
+  .step-num { width: 48px !important; height: 48px !important; font-size: 22px !important; margin-bottom: 12px !important; }
+  .ceo-circle { width: 88px !important; height: 88px !important; font-size: 18px !important; }
+  .team-row { align-items: stretch !important; }
+  .team-member { width: 100% !important; }
+  .stack-row { align-items: flex-start !important; padding: 12px !important; }
+  .stack-left { gap: 10px !important; }
+  .stack-desc { display: none; }
+  .stack-title { font-size: 14px !important; }
+  .stack-value { font-size: 14px !important; }
+  .proof-modal { padding: 12px !important; }
+  .proof-card { max-height: 92dvh !important; border-radius: 16px !important; }
+  .proof-intro, .proof-body { padding: 18px !important; }
+  .proof-preview { aspect-ratio: 4 / 3 !important; }
+  .lightbox img { max-width: 94vw !important; max-height: 76dvh !important; }
+  .lightbox-caption { font-size: 14px !important; padding: 0 14px; }
+  .nav { bottom: 10px !important; gap: 12px !important; }
+  .nav-btn { width: 48px !important; height: 48px !important; background: rgba(255,255,255,.96) !important; box-shadow: 0 8px 26px rgba(0,0,0,.14); }
+  .nav-counter { min-width: 72px !important; color: var(--text) !important; background: rgba(255,255,255,.96); border: 1px solid var(--border); border-radius: 999px; padding: 9px 10px; box-shadow: 0 8px 26px rgba(0,0,0,.10); }
+}
+
+
+@media (max-width: 720px), (pointer: coarse) and (orientation: portrait) {
+  .slide[style*="padding: 0"] { background: #faf7ef !important; }
+  .slide[style*="padding: 0"]::after {
+    content: "Tap image to enlarge • rotate phone for best view";
+    position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%);
+    z-index: 80; background: rgba(255,255,255,.94); color: #6d2d1b;
+    border: 1px solid rgba(211,92,55,.22); border-radius: 999px;
+    padding: 7px 10px; font: 700 11px Inter, sans-serif; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,.10); pointer-events: none;
+  }
+}
+
+
+/* ===== AGENDA (schedule slide) ===== */
+.agenda-slide { padding: 26px 56px !important; justify-content: center; }
+.agenda-kicker {
+  font-family: 'Inter', sans-serif; font-size: clamp(11px, 1.05vw, 14px);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 3.4px;
+  color: var(--coral); margin-bottom: 6px;
+}
+.agenda-title {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(34px, 4.4vw, 62px); line-height: 1.05;
+  letter-spacing: -0.02em; color: var(--text); margin-bottom: 22px;
+}
+.agenda-grid {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: clamp(6px, 0.75vh, 10px) 16px;
+  width: 100%; max-width: 1180px; text-align: left;
+}
+.agenda-time {
+  display: flex; align-items: center; justify-content: center;
+  background: #1F1D1A; color: #fff; border-radius: 10px;
+  padding: 0 18px; min-height: 100%;
+  font-family: 'Inter', sans-serif; font-weight: 700;
+  font-size: clamp(12px, 1.25vw, 17px); letter-spacing: 0.4px; white-space: nowrap;
+}
+.agenda-item {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: clamp(7px, 0.9vh, 12px) 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.agenda-item h3 {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(17px, 1.85vw, 26px); line-height: 1.12;
+  color: var(--text); margin: 0 0 1px;
+}
+.agenda-item p {
+  font-family: 'Inter', sans-serif; font-size: clamp(11px, 1.1vw, 15px);
+  color: var(--text-muted); line-height: 1.35; margin: 0;
+}
+/* lunch break highlight */
+.agenda-break-time { background: var(--coral) !important; }
+.agenda-break-item {
+  background: var(--coral-soft) !important; border-color: rgba(211,92,55,0.28) !important;
+}
+.agenda-break-item h3 { color: var(--coral-dark); }
+
+/* ===== COWORK BLOCK — feature cards + hands-on steps ===== */
+.cw-slide { padding: 30px 56px !important; }
+.cw-cards { display: flex; gap: 18px; max-width: 1060px; width: 100%; align-items: stretch; }
+.cw-card {
+  flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 18px;
+  padding: 26px 22px; text-align: left; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.cw-card .ico {
+  width: 52px; height: 52px; border-radius: 14px; background: var(--coral-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 15px;
+}
+.cw-card h3 {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(20px, 2.1vw, 28px); line-height: 1.12; color: var(--text); margin: 0 0 6px;
+}
+.cw-card p {
+  font-family: 'Inter', sans-serif; font-size: clamp(13px, 1.25vw, 16px);
+  color: var(--text-muted); line-height: 1.45; margin: 0;
+}
+
+/* hands-on step list */
+.tryit-steps { display: flex; flex-direction: column; gap: 11px; max-width: 940px; width: 100%; }
+.tryit-step { display: grid; grid-template-columns: auto 1fr; gap: 15px; align-items: stretch; text-align: left; }
+.tryit-num {
+  flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--coral); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 19px; margin-top: 3px;
+}
+.tryit-body {
+  background: #fff; border: 1px solid var(--border); border-radius: 13px;
+  padding: 12px 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+.tryit-body h4 {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(12px, 1.25vw, 15px);
+  letter-spacing: 0.3px; color: var(--text); margin: 0 0 3px;
+}
+.tryit-body p {
+  font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.2vw, 15px);
+  color: var(--text-light); line-height: 1.5; margin: 0;
+}
+.tryit-path {
+  font-family: 'Inter', sans-serif; font-weight: 700; color: var(--text);
+  background: var(--card-bg); border-radius: 6px; padding: 1px 7px; white-space: nowrap;
+}
+.tryit-prompt {
+  background: #1F1D1A; border-radius: 13px; padding: 14px 20px; text-align: left;
+}
+.tryit-prompt .tag {
+  font-family: 'Inter', sans-serif; font-weight: 800; font-size: 10.5px;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--coral); margin: 0 0 6px;
+}
+.tryit-prompt p.q {
+  font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.2vw, 15px);
+  color: #F0EDE4; line-height: 1.5; margin: 0;
+}
+.tryit-foot {
+  font-family: 'Newsreader', Georgia, serif; font-style: italic;
+  font-size: clamp(14px, 1.4vw, 19px); color: var(--coral-dark); margin-top: 14px;
+}
+
+/* break / pause slide */
+.brk-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 22px;
+  padding: 34px 46px; box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  max-width: 780px; display: flex; flex-direction: column; align-items: center;
+}
+.brk-chip {
+  display: inline-flex; align-items: center; background: var(--coral); color: #fff;
+  border-radius: 999px; padding: 7px 17px; font-family: 'Inter', sans-serif;
+  font-weight: 800; font-size: clamp(10px, 1vw, 13px); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.brk-title {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(32px, 4.2vw, 58px); line-height: 1.05; color: var(--text); margin-bottom: 10px;
+}
+.brk-sub {
+  font-family: 'Inter', sans-serif; font-size: clamp(15px, 1.6vw, 21px);
+  color: var(--text-light); line-height: 1.45; margin-bottom: 16px;
+}
+.brk-help {
+  font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.2vw, 15px);
+  color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 14px; width: 100%;
+}
+
+/* ===== STORY SLIDES — clickable milestones ===== */
+.story-wrap {
+  position: relative;
+  width: min(100%, calc(100dvh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+}
+.story-wrap > img.story-base { width: 100%; height: 100%; display: block; object-fit: contain; }
+.story-hot {
+  position: absolute; padding: 0; border: none; background: transparent;
+  border-radius: 14px; cursor: pointer; transition: background .15s ease, box-shadow .15s ease;
+}
+.story-hot:hover, .story-hot:focus-visible {
+  background: rgba(211,92,55,0.13);
+  box-shadow: inset 0 0 0 3px rgba(211,92,55,0.62);
+  outline: none;
+}
+.story-hot .plus {
+  position: absolute; right: 7px; top: 7px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--coral); color: #fff;
+  font: 800 16px/26px 'Inter', sans-serif; text-align: center;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.28);
+  opacity: 0.55; transition: opacity .15s ease, transform .15s ease;
+}
+.story-hot:hover .plus { opacity: 1; transform: scale(1.12); }
+/* hidden sources that feed the existing lightbox gallery */
+img.story-zoom-src { display: none !important; }
+
+/* ===== INNER CIRCLE / community slide ===== */
+.ic-slide { padding: 34px 58px !important; }
+.ic-grid {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px;
+  align-items: center; max-width: 1260px; width: 100%;
+}
+.ic-left { text-align: left; }
+.ic-kicker {
+  font-family: 'Inter', sans-serif; font-size: clamp(11px, 1.05vw, 14px);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 3.2px;
+  color: var(--coral); margin-bottom: 8px;
+}
+.ic-kicker::after {
+  content: ''; display: block; width: 54px; height: 3px;
+  background: var(--coral); margin-top: 7px; border-radius: 2px;
+}
+.ic-title {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(28px, 3.5vw, 52px); line-height: 1.08;
+  letter-spacing: -0.015em; color: var(--text); margin: 14px 0 8px;
+}
+.ic-title .hl { color: var(--coral); }
+.ic-sub {
+  font-family: 'Inter', sans-serif; font-size: clamp(14px, 1.5vw, 19px);
+  color: var(--text-muted); margin-bottom: 18px;
+}
+.ic-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 18px;
+  padding: 20px 22px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px;
+}
+.ic-card .ico {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--coral-soft); display: flex; align-items: center;
+  justify-content: center; font-size: 25px;
+}
+.ic-card h3 {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(18px, 1.95vw, 26px); line-height: 1.15;
+  color: var(--text); margin: 0 0 5px;
+}
+.ic-card p {
+  font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.2vw, 15px);
+  color: var(--text-light); line-height: 1.45; margin: 0 0 9px;
+}
+.ic-card ul { list-style: none; margin: 0; padding: 0; }
+.ic-card li {
+  font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.2vw, 15px);
+  color: var(--text); line-height: 1.7; display: flex; align-items: center; gap: 8px;
+}
+.ic-card li::before {
+  content: '\2713'; color: var(--coral); font-weight: 800; font-size: 13px;
+}
+.ic-price { display: flex; align-items: center; gap: 16px; }
+.ic-price .amt {
+  background: linear-gradient(135deg, #E0713F, #C24A22);
+  color: #fff; border-radius: 14px; padding: 12px 30px;
+  font-family: 'Newsreader', Georgia, serif; font-weight: 700;
+  font-size: clamp(30px, 3.6vw, 52px); line-height: 1.05;
+  box-shadow: 0 8px 24px rgba(211,92,55,0.30);
+}
+.ic-price .term {
+  font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.25vw, 16px);
+  color: var(--text-light); line-height: 1.35; border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+/* phone frame */
+.ic-phone {
+  justify-self: center; width: clamp(200px, 24vw, 310px);
+  border-radius: 30px; padding: 9px; background: #E8E4DA;
+  border: 1px solid var(--border); box-shadow: 0 18px 46px rgba(0,0,0,0.20);
+}
+.ic-phone img { width: 100%; display: block; border-radius: 23px; }
+.ic-phone-cap {
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted);
+  text-align: center; margin-top: 10px;
+}
+
+/* ===== WIFI ===== */
+.wifi-slide { padding: 40px 60px !important; }
+.wifi-kicker {
+  font-family:'Inter',sans-serif; font-size:clamp(12px,1.15vw,16px); font-weight:700;
+  text-transform:uppercase; letter-spacing:3.4px; color:var(--coral); margin-bottom:10px;
+}
+.wifi-title {
+  font-family:'Newsreader',Georgia,serif; font-weight:700;
+  font-size:clamp(40px,5.4vw,80px); line-height:1.05; color:var(--text); margin-bottom:34px;
+}
+.wifi-rows { display:flex; flex-direction:column; gap:18px; width:100%; max-width:920px; }
+.wifi-row {
+  background:#fff; border:1px solid var(--border); border-radius:20px;
+  padding:22px 30px; box-shadow:0 6px 24px rgba(0,0,0,.06); text-align:left;
+}
+.wifi-row .lbl {
+  font-family:'Inter',sans-serif; font-size:clamp(11px,1.05vw,14px); font-weight:800;
+  text-transform:uppercase; letter-spacing:2.4px; color:var(--text-muted); margin-bottom:8px;
+}
+.wifi-row .val {
+  font-family:'Courier New',monospace; font-weight:700;
+  font-size:clamp(30px,4.4vw,62px); line-height:1.05; color:var(--text);
+  word-break:break-all; letter-spacing:.5px;
+}
+.wifi-row.pw .val { color:var(--coral); }
+.wifi-foot {
+  margin-top:26px; font-family:'Newsreader',Georgia,serif; font-style:italic;
+  font-size:clamp(17px,1.7vw,24px); color:var(--coral-dark);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SLIDES
+     ============================================================ -->
+
+<!-- 1. TITLE -->
+<div class="slide active hero-slide" id="s1">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-caveat">hands-on ~</p>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      AICO's Workshop &middot; August 9, 2026
+    </div>
+    <h1 class="hero-title">
+      Master Claude Code
+      <span class="hero-title-accent">for Business Owners</span>
+    </h1>
+    <p class="hero-subtitle">Oak wine &amp; Steak Rama 4<span class="hero-dot"></span>Jonny West</p>
+  </div>
+</div>
+
+<!-- 1.5 WIFI -->
+<div class="slide wifi-slide">
+  <p class="wifi-kicker">Get connected first</p>
+  <p class="wifi-title">Wi-Fi</p>
+  <div class="wifi-rows">
+    <div class="wifi-row">
+      <p class="lbl">Network</p>
+      <p class="val">OakWineSteakRama4</p>
+    </div>
+    <div class="wifi-row pw">
+      <p class="lbl">Password</p>
+      <p class="val">Oakwinerama4</p>
+    </div>
+  </div>
+  <p class="wifi-foot">Get on the Wi-Fi now &mdash; we start hands-on in a few minutes.</p>
+  
+</div>
+
+<!-- 2. RESOURCES LINK -->
+<div class="slide" style="padding: 0;">
+  <img src="workshop-resources-whatsapp.jpg" alt="Workshop Resources — slides can be found now in the WhatsApp group" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 3. SUPPORT TEAM -->
+<div class="slide" style="padding: 0;">
+  <img src="support-team.png" alt="Meet your support team — Mike Maitland and KruBow will be helping throughout today's workshop" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 3.5 BATCH 08 — the 8th cohort -->
+<div class="slide" style="padding: 0;">
+  <img src="slide-batch-09.png" alt="You are Batch 09 — eight rooms came before you, 300+ business owners. Rebuilt from scratch every batch. Now it's your turn." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- NEW OPENING 1: THE ECONOMICS OF INTELLIGENCE -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/01-economics-of-intelligence.png" alt="The economics of intelligence: what changes when execution becomes cheap?" />
+  
+</div>
+
+<!-- NEW OPENING 2: ADOPTION SPEED -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/02-adoption-speed-facebook-vs-chatgpt.png" alt="Facebook took about 4.5 years to reach 100 million users. ChatGPT took about two months, roughly 27 times faster, and reached more than 900 million weekly users by February 2026." />
+  
+</div>
+
+<!-- NEW OPENING 3: WORK-HOUR EXPOSURE -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/03-work-hours-25-percent.png" alt="AI can potentially automate 25 percent of U.S. work hours." />
+  
+</div>
+
+<!-- NEW OPENING 4: BUSINESSES ARE REORGANIZING -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/04-businesses-reorganizing.png" alt="Businesses are already reorganizing around AI, automation, and changing workforce needs." />
+  
+</div>
+
+<!-- NEW OPENING 5: THE NEXT 12 MONTHS -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/05-next-12-months.png" alt="The next 12 months matter more than 2035: six in ten expect AI to handle a larger share of their work next year." />
+  
+</div>
+
+<!-- NEW OPENING 6: CHATBOTS VERSUS AGENTS -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/06-chatbots-vs-agents.png" alt="Chatbots answer; agents execute." />
+  
+</div>
+
+<!-- NEW OPENING 7: OWNERSHIP MATTERS -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/07-ownership-matters-jonny.png" alt="Jonny at the center of the assets AI amplifies: brand, audience, data, distribution, and systems." />
+  
+</div>
+
+<!-- NEW OPENING 8: TWO COMPANIES -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/08-two-companies.png" alt="Two companies in the same market with different economics: one scales headcount and the other scales capability." />
+  
+</div>
+
+<!-- NEW OPENING 9: THE OWNER'S ROLE -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/09-owner-role-jonny.png" alt="Jonny demonstrates the owner's new role: setting goals, standards, priorities, and constraints." />
+  
+</div>
+
+<!-- NEW OPENING 10: TODAY'S BUILD -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/opening-style-b-infographic/10-ai-operating-system.png" alt="Today we are building your AI operating system with business context, connected agents, reusable assets, and phone control." />
+  
+</div>
+
+<!-- YOUR TURN — audience intro round -->
+<div class="slide" style="padding: 28px 52px;">
+  <div style="display: flex; align-items: center; gap: 42px; max-width: 1300px; width: 100%;">
+
+    <img src="assets/student-proof-sources/jonny-know-about-you.png" alt="Jonny West holding a sign that reads: I want to KNOW about you!" style="width: 47%; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.13); display: block;" />
+
+    <div style="flex: 1; text-align: left;">
+      <p class="label" style="color: var(--coral); margin-bottom: 8px;">Now it's your turn</p>
+      <p class="big-text" style="font-size: clamp(32px, 4.2vw, 60px); margin-bottom: 16px;">Introduce <span class="purple" style="font-style: italic;">yourself</span>.</p>
+
+      <div style="display: inline-flex; align-items: center; background: var(--coral); color: #fff; border-radius: 999px; padding: 8px 18px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: clamp(11px, 1.1vw, 14px); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px;">Under 40 seconds</div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 15px 20px; box-shadow: 0 3px 14px rgba(0,0,0,0.04);">
+          <div style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--coral-soft); color: var(--coral); font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 20px;">1</div>
+          <p style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(19px, 2vw, 28px); font-weight: 700; line-height: 1.15; color: var(--text); margin: 0;">Your name</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 15px 20px; box-shadow: 0 3px 14px rgba(0,0,0,0.04);">
+          <div style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--coral-soft); color: var(--coral); font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 20px;">2</div>
+          <p style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(19px, 2vw, 28px); font-weight: 700; line-height: 1.15; color: var(--text); margin: 0;">What you do</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 15px 20px; box-shadow: 0 3px 14px rgba(0,0,0,0.04);">
+          <div style="flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--coral-soft); color: var(--coral); font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 20px;">3</div>
+          <p style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(19px, 2vw, 28px); font-weight: 700; line-height: 1.15; color: var(--text); margin: 0;">What you hope to learn here</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 18px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(16px, 1.6vw, 21px); color: var(--coral-dark);">Stand up. Mic up. Keep it tight.</p>
+    </div>
+  </div>
+
+  
+</div>
+
+<!-- CERTIFICATE ANNOUNCEMENT -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/certificate-workshop-announcement.png" alt="For the first time, everyone earns an AI CEOs Workshop certificate. During the 12:15 break, leave an honest review. Finish the workshop, then claim, download and add the verified certificate to LinkedIn." />
+  
+</div>
+
+<!-- PAIR EXERCISE: REMOVE ONE ANNOYING TASK -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/pair-up-automation-exercise.png" alt="Pair exercise: team up with the person next to you, introduce each other's businesses, then design one automation that removes an annoying repeated task. Be ready to share what the automation will do." />
+  
+</div>
+
+<!-- REAL AUTOMATION EXAMPLE: ENGBRAIN LEAD FLOW -->
+<div class="slide" style="padding: 22px 38px 28px; justify-content: flex-start; background: #faf7ef; overflow: hidden;">
+  <div style="width: 100%; max-width: 1500px; text-align: left; margin: 0 auto 14px; flex: none;">
+    <div style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 9px; background: var(--coral); color: #fff; font-family: 'Inter', sans-serif; font-size: clamp(12px, 1.15vw, 16px); font-weight: 900; letter-spacing: 2px; text-transform: uppercase;">Real automation · Engbrain</div>
+    <h2 style="font-family: 'Montserrat', sans-serif; font-size: clamp(34px, 4.2vw, 64px); line-height: 0.98; letter-spacing: -0.045em; margin: 10px 0 5px; font-weight: 900;">From Facebook message to <span style="color: #d29a16; white-space: nowrap;">sales-ready lead</span></h2>
+    <p style="font-family: 'Inter', sans-serif; font-size: clamp(16px, 1.55vw, 23px); color: #5f584e; font-weight: 600;">Every step before the sales conversation happens automatically.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1.15fr) 50px minmax(0, .82fr) 50px minmax(0, 1fr); align-items: stretch; gap: 12px; width: 100%; max-width: 1500px; flex: 1; min-height: 0; margin: 0 auto;">
+    <div style="background: #fff; border: 2px solid #e2bd64; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; box-shadow: 0 10px 28px rgba(79,56,24,.10);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex: none;">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: #e1a91f; display: grid; place-items: center; font: 900 24px/1 'Montserrat', sans-serif;">1</div>
+        <div><div style="font: 900 clamp(18px, 1.65vw, 26px)/1 'Montserrat', sans-serif;">MESSAGE</div><div style="font: 600 clamp(11px, 1vw, 15px)/1.25 'Inter', sans-serif; color: #686158; margin-top: 4px;">A parent contacts the Engbrain page</div></div>
+      </div>
+      <div style="display: grid; grid-template-rows: .82fr 1.18fr; gap: 8px; flex: 1; min-height: 0;">
+        <img src="assets/engbrain-automation/01-engbrain-facebook-page.png" alt="Engbrain Facebook page" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 18%; border-radius: 10px; border: 1px solid #e7e0d4;" />
+        <img src="assets/engbrain-automation/02-facebook-message.png" alt="Automated Engbrain Facebook conversation" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 68% 38%; border-radius: 10px; border: 1px solid #e7e0d4;" />
+      </div>
+    </div>
+
+    <div style="display: grid; place-items: center; color: var(--coral); font: 900 clamp(34px, 4vw, 58px)/1 'Montserrat', sans-serif;">→</div>
+
+    <div style="background: #fff; border: 2px solid #e2bd64; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; box-shadow: 0 10px 28px rgba(79,56,24,.10);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex: none;">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: #e1a91f; display: grid; place-items: center; font: 900 24px/1 'Montserrat', sans-serif;">2</div>
+        <div><div style="font: 900 clamp(17px, 1.5vw, 24px)/1 'Montserrat', sans-serif;">QUESTIONNAIRE</div><div style="font: 600 clamp(11px, .92vw, 14px)/1.25 'Inter', sans-serif; color: #686158; margin-top: 4px;">Automation sends the quiz and captures needs</div></div>
+      </div>
+      <img src="assets/engbrain-automation/03-questionnaire.png" alt="Engbrain course questionnaire" style="width: 100%; flex: 1; min-height: 0; object-fit: contain; border-radius: 10px; border: 1px solid #e7e0d4; background: #fff8ed;" />
+    </div>
+
+    <div style="display: grid; place-items: center; color: var(--coral); font: 900 clamp(34px, 4vw, 58px)/1 'Montserrat', sans-serif;">→</div>
+
+    <div style="background: #fff; border: 2px solid #e2bd64; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; box-shadow: 0 10px 28px rgba(79,56,24,.10);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex: none;">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: #e1a91f; display: grid; place-items: center; font: 900 24px/1 'Montserrat', sans-serif;">3</div>
+        <div><div style="font: 900 clamp(17px, 1.55vw, 25px)/1 'Montserrat', sans-serif;">TELEGRAM LEAD</div><div style="font: 600 clamp(11px, .92vw, 14px)/1.25 'Inter', sans-serif; color: #686158; margin-top: 4px;">The team receives a structured lead</div></div>
+      </div>
+      <img src="assets/engbrain-automation/04-telegram-lead.png" alt="Structured Engbrain lead delivered to Telegram" style="width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: top center; border-radius: 10px; border: 1px solid #e7e0d4; background: #e3f1db;" />
+    </div>
+  </div>
+
+  <div style="width: 100%; max-width: 1500px; margin: 13px auto 0; padding: 12px 22px; border-radius: 12px; background: var(--coral); color: #fff; display: flex; justify-content: center; align-items: center; gap: 20px; flex: none; font-family: 'Montserrat', sans-serif; font-size: clamp(16px, 1.65vw, 25px); font-weight: 900; letter-spacing: -.02em;">
+    <span>AI QUALIFIES ON AUTOPILOT</span><span style="color: #ffd76b; font-size: 1.35em;">→</span><span>OUR TEAM FOLLOWS UP &amp; SELLS</span>
+  </div>
+  
+</div>
+
+<!-- JONNY WEST TIMELINE 1: THE FIRST BUSINESS -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <div class="story-wrap">
+    <img class="story-base" src="assets/jonny-timeline-style-b/01-first-business.png" alt="Jonny West timeline chapter one: finding dance, opening a first studio, an injury ending the chapter, and starting a coaching business." data-caption="Chapter 01 — The First Business" />
+    <button class="story-hot" style="left:0.60%; top:54.5%; width:23.80%; height:34%;" onclick="openStoryZoom(event, 'sz1-1')" aria-label="Enlarge: Found dance"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:25.60%; top:54.5%; width:23.80%; height:34%;" onclick="openStoryZoom(event, 'sz1-2')" aria-label="Enlarge: Opened my first studio"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:50.60%; top:54.5%; width:23.80%; height:34%;" onclick="openStoryZoom(event, 'sz1-3')" aria-label="Enlarge: Injury ended the chapter"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:75.60%; top:54.5%; width:23.80%; height:34%;" onclick="openStoryZoom(event, 'sz1-4')" aria-label="Enlarge: Started coaching"><span class="plus">+</span></button>
+  </div>
+  <img id="sz1-1" class="story-zoom-src" src="assets/story-zoom/01-first-business-1.png" data-caption="1. Found dance" alt="1. Found dance" />
+  <img id="sz1-2" class="story-zoom-src" src="assets/story-zoom/01-first-business-2.png" data-caption="2. Opened my first studio" alt="2. Opened my first studio" />
+  <img id="sz1-3" class="story-zoom-src" src="assets/story-zoom/01-first-business-3.png" data-caption="3. Injury ended the chapter" alt="3. Injury ended the chapter" />
+  <img id="sz1-4" class="story-zoom-src" src="assets/story-zoom/01-first-business-4.png" data-caption="4. Started coaching" alt="4. Started coaching" />
+
+  
+</div>
+
+<!-- JONNY WEST TIMELINE 2: STARTING OVER -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <div class="story-wrap">
+    <img class="story-base" src="assets/jonny-timeline-style-b/02-starting-over.png" alt="Jonny West timeline chapter two: moving to Canada, a failed first online business, the first ten dollars earned online, going back to cleaning work, and finding a mentor." data-caption="Chapter 02 — Starting Over" />
+    <button class="story-hot" style="left:3.25%; top:56.5%; width:18.70%; height:34.3%;" onclick="openStoryZoom(event, 'sz2-1')" aria-label="Enlarge: Moved to Canada"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:22.45%; top:56.5%; width:18.70%; height:34.3%;" onclick="openStoryZoom(event, 'sz2-2')" aria-label="Enlarge: First online business failed"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:41.65%; top:56.5%; width:18.70%; height:34.3%;" onclick="openStoryZoom(event, 'sz2-3')" aria-label="Enlarge: Made my first $10 online"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:60.85%; top:56.5%; width:18.70%; height:34.3%;" onclick="openStoryZoom(event, 'sz2-4')" aria-label="Enlarge: Back to cleaning"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:80.05%; top:56.5%; width:18.70%; height:34.3%;" onclick="openStoryZoom(event, 'sz2-5')" aria-label="Enlarge: Found a mentor"><span class="plus">+</span></button>
+  </div>
+  <img id="sz2-1" class="story-zoom-src" src="assets/story-zoom/02-starting-over-1.png" data-caption="1. Moved to Canada" alt="1. Moved to Canada" />
+  <img id="sz2-2" class="story-zoom-src" src="assets/story-zoom/02-starting-over-2.png" data-caption="2. First online business failed" alt="2. First online business failed" />
+  <img id="sz2-3" class="story-zoom-src" src="assets/story-zoom/02-starting-over-3.png" data-caption="3. Made my first $10 online" alt="3. Made my first $10 online" />
+  <img id="sz2-4" class="story-zoom-src" src="assets/story-zoom/02-starting-over-4.png" data-caption="4. Back to cleaning" alt="4. Back to cleaning" />
+  <img id="sz2-5" class="story-zoom-src" src="assets/story-zoom/02-starting-over-5.png" data-caption="5. Found a mentor" alt="5. Found a mentor" />
+
+  
+</div>
+
+<!-- JONNY WEST TIMELINE 3: THE SYSTEM SCALED -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <div class="story-wrap">
+    <img class="story-base" src="assets/jonny-timeline-style-b/03-system-scaled.png" alt="Jonny West timeline chapter three: going full-time, teaching thousands, the first hundred thousand dollar month, over a million dollars processed, and building AI products." data-caption="Chapter 03 — The System Scaled" />
+    <button class="story-hot" style="left:0.60%; top:56%; width:18.80%; height:33.5%;" onclick="openStoryZoom(event, 'sz3-1')" aria-label="Enlarge: Full-time entrepreneur"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:20.60%; top:56%; width:18.80%; height:33.5%;" onclick="openStoryZoom(event, 'sz3-2')" aria-label="Enlarge: Taught thousands"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:40.60%; top:56%; width:18.80%; height:33.5%;" onclick="openStoryZoom(event, 'sz3-3')" aria-label="Enlarge: First $100K month"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:60.60%; top:56%; width:18.80%; height:33.5%;" onclick="openStoryZoom(event, 'sz3-4')" aria-label="Enlarge: $1.04M processed"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:80.60%; top:56%; width:18.80%; height:33.5%;" onclick="openStoryZoom(event, 'sz3-5')" aria-label="Enlarge: Built AI products"><span class="plus">+</span></button>
+    <button class="story-hot" style="left:55.0%; top:90.5%; width:44.4%; height:8.8%;" onclick="openStoryZoom(event, 'sz3-6')" aria-label="Enlarge: Helping hundreds achieve the same"><span class="plus">+</span></button>
+  </div>
+  <img id="sz3-1" class="story-zoom-src" src="assets/story-zoom/03-system-scaled-1.png" data-caption="1. Went full-time" alt="1. Went full-time" />
+  <img id="sz3-2" class="story-zoom-src" src="slide-story-pre-100k.png" data-caption="2. Teaching thousands how to market their business" alt="2. Teaching thousands how to market their business" />
+  <img id="sz3-3" class="story-zoom-src" src="story-100k-month.jpg" data-caption="3. First $100K month — $100K in 30 days" alt="3. First $100K month — $100K in 30 days" />
+  <img id="sz3-4" class="story-zoom-src" src="slide-story-pre-100k-2.png" data-caption="4. Making $90,000 a day" alt="4. Making $90,000 a day" />
+  <img id="sz3-5" class="story-zoom-src" src="slide-story-after-helping.png" data-caption="5. Preparing the next generation — AI Kids Academy" alt="5. Preparing the next generation — AI Kids Academy" />
+  <img id="sz3-6" class="story-zoom-src" src="slide-story-after-dream-home.png" data-caption="Helping hundreds achieve the same" alt="Helping hundreds achieve the same" />
+  <img id="sz3-7" class="story-zoom-src" src="slide-story-after-1m.png" data-caption="Moving to my dream home" alt="Moving to my dream home" />
+
+  
+</div>
+
+<!-- STUDENT PROOF 1: YIK CHAN -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/jonny-timeline-style-b/04-yik-chan-proof.png" alt="Student proof: Yik Chan invested twenty thousand dollars with Jonny West and now has 314 thousand Facebook followers as an eight-figure ecommerce and AI entrepreneur." />
+  
+</div>
+
+<!-- STUDENT PROOF 2: KANTAWEE SAENGSAI -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/jonny-timeline-style-b/05-kantawee-proof.png" alt="Student proof: Kantawee Saengsai invested thirty thousand dollars as the first Thailand software license partner and now has 35 thousand Facebook followers as founder of DIY Ecom and Consultingthai." />
+  
+</div>
+
+<!-- STUDENT PROOF 3: RAFAEL CINTRON -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/jonny-timeline-style-b/06-rafael-cintron-proof.png" alt="Student proof: Rafael Cintron invested fifteen thousand dollars in social media coaching at age eighteen and now has 236 thousand YouTube subscribers as founder of Wealthy Expat." />
+  
+</div>
+
+<!-- ARCHIVED STORY SLIDES: retained in source for reference, excluded from the live deck -->
+<!-- MY STORY 1 — Hi, my name is Jonny -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-1.png" alt="My name is Jonny. Nice to meet you." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 2 — Falling in love with dancing -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-2.png" alt="Finding out I love dancing." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 3 — First dancing studio -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-3.png" alt="Opening my first dancing studio and taking it to the next level." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 4 — Getting injured -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-4.png" alt="Getting injured and quitting dancing. Working a 9-to-5 for the first time — hotel reception, reading self-help books 24/7, dish washing like a boss." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 5 — First coaching business -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-5.png" alt="My first coaching business — people actually listen to me!" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 6 — Moving to Canada, first fails -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-6.png" alt="Moving to Canada, trying to make it big. My first online entrepreneurship fails miserably." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 7 — Almost losing everything -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-7.png" alt="My first online entrepreneurship fails miserably. Almost losing everything." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 8 — First dollars online -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-8.png" alt="As much as it sucked, I made my first dollars online. If I can make $10, I can probably make more — right?" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 9 — Back to 9-to-5 -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-9.png" alt="Getting my ass kicked. Broke. Back to 9-to-5. Cleaning job — still learning." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 10 — First mentor -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-10.png" alt="My first mentor — where everything changed." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 11 — Full-time entrepreneur -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-11.png" alt="Full-time entrepreneur now!" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- MY STORY 11.5 — pre-$100K beat -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-pre-100k.png" alt="Story beat before the $100K month" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- MY STORY 11.6 — pre-$100K beat #2 -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-pre-100k-2.png" alt="Story beat before the $100K month — second" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- MY STORY 13 — Giving it another go — $100K/month -->
+<div class="archived-story-slide" hidden style="padding: 40px 60px;">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; max-width: 1200px; width: 100%;">
+    <div style="text-align: left;">
+      <p class="label" style="color: var(--coral); margin-bottom: 12px;">Giving it another go&hellip;</p>
+      <p class="big-text" style="font-size: clamp(36px, 4.8vw, 68px); line-height: 1.05; margin-bottom: 16px;">And it's <span class="purple" style="font-style: italic;">working</span>.</p>
+      <p class="medium-text" style="font-size: clamp(20px, 2vw, 28px); color: var(--text-light); line-height: 1.35;">Making my first <strong style="color: var(--text);">$100,000 a month</strong>.</p>
+    </div>
+    <div>
+      <img src="story-100k-month.jpg" alt="Jonny holding the $100K in 30 Days Elite CEOs award at his desk" style="width: 100%; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,0.18); display: block;" />
+    </div>
+  </div>
+  
+</div>
+
+<!-- MY STORY 14 — First million dollar year (85% profit) -->
+<div class="archived-story-slide" hidden style="padding: 40px 60px;">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; max-width: 1200px; width: 100%;">
+    <div style="text-align: left;">
+      <p class="label" style="color: var(--coral); margin-bottom: 12px;">Then it kept going&hellip;</p>
+      <p class="big-text" style="font-size: clamp(36px, 4.8vw, 68px); line-height: 1.05; margin-bottom: 16px;">My first <span class="purple" style="font-style: italic;">million</span> dollar year.</p>
+      <p class="medium-text" style="font-size: clamp(20px, 2vw, 28px); color: var(--text-light); line-height: 1.35;">With <strong style="color: var(--text);">85% profit margin</strong>. Almost no team. Just systems.</p>
+    </div>
+    <div>
+      <img src="slide-story-1m-year.png" alt="Stripe dashboard on phone showing US$1.04M gross volume across 2,531 successful charges" style="width: 100%; max-height: 600px; border-radius: 18px; object-fit: contain; box-shadow: 0 12px 40px rgba(0,0,0,0.18); display: block; margin: 0 auto;" />
+    </div>
+  </div>
+  
+</div>
+
+<!-- MY STORY 14b — after $1M beat -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-after-1m.png" alt="Story beat after the million dollar year" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- MY STORY 14c — after dream home beat -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-after-dream-home.png" alt="Story beat after the dream home" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- MY STORY 14d — after helping hundreds beat -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-story-after-helping.png" alt="Story beat after helping hundreds achieve the same" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- MY STORY 14e — speaker recap collage -->
+<div class="archived-story-slide" hidden style="padding: 0;">
+  <img src="slide-after-helping-collage.png" alt="Jonny West — speaker recap collage. $100K in 30 Days, student success stories, Kids Genius Zone, awards." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 3. HOOK 1 -->
+<div class="slide" id="s3" style="padding: 0;">
+  <img src="slide-5.png" alt="Everyone is talking about AI. Claude. Cowork. It's everywhere right now." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 3. HOOK 2 -->
+<div class="slide" id="s3">
+  <p class="big-text">Almost nobody is using it<br><span class="purple">to its full capability.</span></p>
+  <p class="medium-text" style="margin-top: 24px; max-width: 700px;">Most people open Claude, ask a question, get a text answer, and close it. That's like buying a Ferrari and only using it to check the clock.</p>
+</div>
+
+<!-- 4. HOOK 3 -->
+<div class="slide" id="s4" style="padding: 0;">
+  <img src="slide-7.png" alt="Today you'll learn something less than 1% of AI users know" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 5. HOOK 4 -->
+<div class="slide" id="s5" style="padding: 0;">
+  <img src="slide-8.png" alt="When you walk out today, you will have skills your competitors do not have yet" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 6. WORKSHOP AGENDA -->
+<div class="slide agenda-slide" id="s6">
+  <p class="agenda-kicker">Today's Schedule</p>
+  <h2 class="agenda-title">The Agenda</h2>
+
+  <div class="agenda-grid">
+    <div class="agenda-time">10:00 &mdash; 10:15</div>
+    <div class="agenda-item">
+      <h3>Welcome &amp; Intro</h3>
+      <p>Why Claude. Why now.</p>
+    </div>
+    <div class="agenda-time">10:15 &mdash; 10:40</div>
+    <div class="agenda-item">
+      <h3>45-Second Spotlight</h3>
+      <p>Who you are. What you need.</p>
+    </div>
+    <div class="agenda-time">10:40 &mdash; 11:30</div>
+    <div class="agenda-item">
+      <h3>Claude Live Demo</h3>
+      <p>See the tools in action.</p>
+    </div>
+    <div class="agenda-time">11:30 &mdash; 12:15</div>
+    <div class="agenda-item">
+      <h3>Your Biggest Bottleneck</h3>
+      <p>Find the #1 problem to solve.</p>
+    </div>
+    <div class="agenda-time agenda-break-time">12:15 &mdash; 13:15</div>
+    <div class="agenda-item agenda-break-item">
+      <h3>Lunch &amp; Network</h3>
+      <p>Eat. Meet. Connect.</p>
+    </div>
+    <div class="agenda-time">13:15 &mdash; 14:15</div>
+    <div class="agenda-item">
+      <h3>Build It Live</h3>
+      <p>Create real business assets.</p>
+    </div>
+    <div class="agenda-time">14:15 &mdash; 14:30</div>
+    <div class="agenda-item">
+      <h3>Q&amp;A</h3>
+      <p>Ask questions. Get clarity.</p>
+    </div>
+    <div class="agenda-time">14:30 &mdash; 15:00</div>
+    <div class="agenda-item">
+      <h3>Inner Circle Invitation</h3>
+      <p>Your next step.</p>
+    </div>
+    <div class="agenda-time">15:00 &mdash; 16:00</div>
+    <div class="agenda-item">
+      <h3>VIP Session</h3>
+      <p>Advanced strategies. Members only.</p>
+    </div>
+  </div>
+
+  
+</div>
+
+<!-- SETUP CHECK -->
+<div class="slide" style="padding: 0;">
+  <img src="slide-10.png" alt="Quick setup check — Claude account and Pro plan" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 7. BIG SHIFT TITLE -->
+<div class="slide" id="s7" style="padding: 0;">
+  <img src="big-shift-title.png" alt="The Big Shift — What most people think AI is vs what it actually is" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 7. WHAT MOST PEOPLE DO -->
+<div class="slide" id="s7">
+  <img src="slide-12.png" alt="What most people do with AI" style="max-width: 95%; max-height: 90vh; object-fit: contain;" />
+</div>
+
+<!-- 8. PIVOT: BUT HERE'S WHAT CLAUDE CAN DO -->
+<div class="slide" id="s8">
+  <p class="label" style="color: var(--coral);">The Shift</p>
+  <p class="big-text" style="max-width: 1150px;">But here's what <span class="purple" style="font-style: italic;">Claude</span> can actually do for you.</p>
+</div>
+
+<!-- 9. CAPABILITY 1 -->
+<div class="slide" id="s9" style="padding: 0;">
+  <img src="slide-15-capability-1.png" alt="Capability 1 — Build a custom business tool from scratch. A real dashboard, built by AI in 5 minutes, no coding." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 10. CAPABILITY 2 -->
+<div class="slide" id="s10" style="padding: 0;">
+  <img src="slide-16-capability-2.png" alt="Capability 2 — Turn an expense sheet into a finished report. From raw data to a usable deliverable in minutes." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 11. CAPABILITY 3 -->
+<div class="slide" id="s11" style="padding: 0;">
+  <img src="slide-17-capability-3.png" alt="Capability 3 — Use Claude to build automations. New purchase → welcome DM → onboarding email → Telegram or SMS alert." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 12. CAPABILITY 4 -->
+<div class="slide" id="s12" style="padding: 0;">
+  <img src="slide-18-capability-4.png" alt="Capability 4 — Find viral trends and make them work for your business. AI scans TikTok, Instagram, and YouTube to spot outlier content and turn it into ideas you can use." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 13. CAPABILITY 5 -->
+<div class="slide" id="s13" style="padding: 0;">
+  <img src="slide-19-capability-5.png" alt="Capability 5 — Handle customer questions using your own business data. AI answers instantly using your real orders, policies, and support data." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 14. CAPABILITY 6 -->
+<div class="slide" id="s14" style="padding: 0;">
+  <img src="slide-20-capability-6.png" alt="Capability 6 — Connect AI to the tools you already use. Gmail, Google Calendar, Canva, Notion, Slack, Excalidraw, HubSpot, Google Drive. 20+ connectors available." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 14b. CAPABILITY 7 — COMPUTER USE -->
+<div class="slide" id="s14b" style="padding: 0;">
+  <img src="slide-21-computer-use.png" alt="Capability 7 — The Secret Weapon: Claude can use your computer. No connectors, no APIs, no code." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 14c. CAPABILITY 8 — REPLACE PAID TOOLS / BUILD YOUR OWN -->
+<div class="slide" id="s14c" style="padding: 0;">
+  <img src="slide-22-build-your-own.png" alt="Capability 8 — The Mindshift: Replace any paid tool with your own. Build the tool that fits your brand 100%." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- WHAT I DO WITH CLAUDE (3 businesses — clickable) -->
+<div class="slide" id="s-my-business" style="padding: 40px 60px;">
+  <p class="label" style="color: var(--coral); margin-bottom: 10px;">Real example &middot; My Last 30 Days</p>
+  <p class="big-text" style="font-size: clamp(40px, 5vw, 72px); margin-bottom: 30px;">Claude runs <span class="purple" style="font-style: italic;">3 businesses</span> for me</p>
+
+  <div class="biz-grid">
+    <div class="biz-card">
+      <p class="biz-label">Business 1</p>
+      <p class="biz-title">My Coaching Business</p>
+      <p class="biz-tagline">Growing my email list &amp; making money on autopilot.</p>
+      <div class="biz-list">
+        <a class="claim" href="#" data-proof="sales-funnels">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>5 sales funnels</strong> running 24/7</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="biz-card">
+      <p class="biz-label">Business 2</p>
+      <p class="biz-title">Engbrain Kids Academy</p>
+      <p class="biz-tagline">Thailand's first AI learning platform for kids.</p>
+      <div class="biz-list">
+        <a class="claim" href="#" data-proof="engbrain-ai">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Engbrain AI</strong> &middot; Kids Genius Zone</span>
+        </a>
+        <a class="claim" href="#" data-proof="storyspark">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Storyspark</strong> &middot; AI storybook creator</span>
+        </a>
+        <a class="claim" href="#" data-proof="smartmoms">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Smartmoms</strong> &middot; parent community</span>
+        </a>
+        <a class="claim" href="#" data-proof="engbrain-quiz">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Engbrain Quiz</strong> &middot; lead-gen quiz funnel</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="biz-card">
+      <p class="biz-label">Business 3</p>
+      <p class="biz-title">AI CEOs</p>
+      <p class="biz-tagline">An automated growth engine built end to end.</p>
+      <div class="biz-list">
+        <a class="claim" href="#" data-proof="fb-ads">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Facebook ads</strong> generation</span>
+        </a>
+        <a class="claim" href="#" data-proof="landing-pages">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Landing page</strong> generation</span>
+        </a>
+        <a class="claim" href="#" data-proof="follow-ups">
+          <span class="claim-check">&#10003;</span>
+          <span class="claim-text"><strong>Follow-ups</strong> with leads &amp; sales</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width: 1000px; margin-top: 28px; text-align: center;">
+    <p style="font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 1.9vw, 26px); color: var(--text); line-height: 1.35;">This would normally need a team of 8&ndash;10 people across 3 companies.</p>
+    <p style="font-family: 'Inter', sans-serif; font-size: clamp(14px, 1.3vw, 17px); color: var(--text-muted); margin-top: 6px;">I built all of this. Me. One person. Using Claude.</p>
+  </div>
+
+  
+</div>
+
+<!-- PROOF MODALS -->
+<div class="proof-modal" id="proof-sales-funnels" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+
+    <div class="proof-intro">
+      <p class="proof-label">Real Example</p>
+      <h3>5 Sales Funnels Running 24/7</h3>
+      <p>Each one built, wired up, and maintained with Claude. No developers, no funnel agency.</p>
+    </div>
+
+    <div class="proof-item">
+      <div class="proof-preview">
+        <img src="proof-aicreatorworkshop.png" alt="AI Creator Workshop — auto webinar funnel" />
+      </div>
+      <div class="proof-body">
+        <p class="proof-label">Funnel 1 &middot; Auto Webinar</p>
+        <h3>AI Creator Workshop</h3>
+        <p>Evergreen webinar running 24/7. Registration, live-style replay, reminders, follow-up sequences, offer stack — all handled automatically.</p>
+        <a class="proof-visit" href="https://www.aicreatorworkshop.com/workshop" target="_blank" rel="noopener">Visit funnel &nearr;</a>
+      </div>
+    </div>
+
+    <div class="proof-item">
+      <div class="proof-preview">
+        <img src="proof-50prompts.png" alt="50 Free AI Influencer Prompts — lead magnet squeeze page" />
+      </div>
+      <div class="proof-body">
+        <p class="proof-label">Funnel 2 &middot; Lead Magnet</p>
+        <h3>50 Free AI Influencer Prompts</h3>
+        <p>Squeeze page that converts cold traffic into email subscribers. Downloaded by 2,400+ creators. Delivers the PDF automatically and drops them straight into the follow-up sequence.</p>
+        <a class="proof-visit" href="https://www.aicreatorworkshop.com/50prompts" target="_blank" rel="noopener">Visit funnel &nearr;</a>
+      </div>
+    </div>
+
+    <div class="proof-item">
+      <div class="proof-preview">
+        <img src="proof-automate.png" alt="Automate Her — free video walkthrough squeeze page" />
+      </div>
+      <div class="proof-body">
+        <p class="proof-label">Funnel 3 &middot; Video VSL</p>
+        <h3>Automate Her</h3>
+        <p>Video walkthrough funnel showing how AI writes, records, edits, and publishes videos automatically. Opt-in leads straight into the course offer.</p>
+        <a class="proof-visit" href="https://www.aicreatorworkshop.com/automate" target="_blank" rel="noopener">Visit funnel &nearr;</a>
+      </div>
+    </div>
+
+    <div class="proof-item">
+      <div class="proof-preview">
+        <img src="proof-realism.png" alt="The Hyper-Realism Prompt — free download squeeze page" />
+      </div>
+      <div class="proof-body">
+        <p class="proof-label">Funnel 4 &middot; Lead Magnet</p>
+        <h3>The Hyper-Realism Prompt</h3>
+        <p>Email-for-prompt squeeze page. The exact formula to create AI influencer faces that look 100% real. Used by 5,000+ creators — fully automated delivery.</p>
+        <a class="proof-visit" href="https://www.aicreatorworkshop.com/realism" target="_blank" rel="noopener">Visit funnel &nearr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="proof-modal" id="proof-engbrain-ai" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+    <div class="proof-preview">
+      <img src="proof-engbrain.jpg" alt="EngBrain AI — Kids Genius Zone" />
+    </div>
+    <div class="proof-body">
+      <p class="proof-label">Engbrain Kids Academy &middot; Product 1</p>
+      <h3>Engbrain AI &mdash; Kids Genius Zone</h3>
+      <p>Thailand's first AI education platform for children. Turns homework into artwork, lets kids ask an AI tutor anything, courses, images, music, games — every line built with Claude.</p>
+      <a class="proof-visit" href="https://www.engbrainai.com/" target="_blank" rel="noopener">Visit platform &nearr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="proof-modal" id="proof-engbrain-quiz" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+    <div class="proof-preview">
+      <img src="proof-engbrain-quiz.png" alt="Engbrain Quiz — lead-generation quiz funnel for parents picking the right English course for their child" />
+    </div>
+    <div class="proof-body">
+      <p class="proof-label">Engbrain Kids Academy &middot; Product 4</p>
+      <h3>Engbrain Quiz &mdash; Lead Funnel</h3>
+      <p>An interactive quiz that helps parents find the English course that fits their child &mdash; while collecting leads on autopilot. Built end-to-end with Claude. Trusted by 20,000+ Thai families since 2019.</p>
+      <a class="proof-visit" href="https://engbrain-quiz.yoniwe.workers.dev/" target="_blank" rel="noopener">Visit the quiz &nearr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="proof-modal" id="proof-smartmoms" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+    <div class="proof-preview">
+      <img src="proof-smartmoms.png" alt="Smartmoms — parent community workshop" />
+    </div>
+    <div class="proof-body">
+      <p class="proof-label">Engbrain Kids Academy &middot; Product 3</p>
+      <h3>Smartmoms</h3>
+      <p>A parent community & workshop in Thai — teaching moms the S.M.A.R.T. Moms method for raising confident speakers and learners. Live sessions, countdown timers, registration, follow-up — everything built with Claude.</p>
+      <a class="proof-visit" href="https://smart-mom-workshop.pages.dev/" target="_blank" rel="noopener">Visit workshop &nearr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="proof-modal" id="proof-storyspark" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+    <div class="proof-preview">
+      <img src="proof-storyv2.png" alt="Storyspark — AI storybook creator for children" />
+    </div>
+    <div class="proof-body">
+      <p class="proof-label">Engbrain Kids Academy &middot; Product 2</p>
+      <h3>Storyspark</h3>
+      <p>The first AI storybook creator for children. In 10 minutes, a child creates a magical storybook from their own imagination — while secretly learning the most important skill of the future. 10,000+ families already using it.</p>
+      <a class="proof-visit" href="https://storyv2.vercel.app/" target="_blank" rel="noopener">Visit platform &nearr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="proof-modal" id="proof-fb-ads" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+
+    <div class="proof-intro">
+      <p class="proof-label">Real Example</p>
+      <h3>Facebook Ads, Generated by Claude</h3>
+      <p>Ad creatives for the Bangkok AI Creator Workshop. Each one designed, copywritten, and laid out by Claude. No designer. No agency.</p>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+        <div style="flex: 1; min-width: 130px; background: var(--coral-soft); border: 1px solid rgba(211,92,55,0.22); border-radius: 12px; padding: 11px 14px;">
+          <p style="font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; color: var(--coral-dark);">122,273</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); margin-top: 3px;">Impressions &middot; top ad</p>
+        </div>
+        <div style="flex: 1; min-width: 130px; background: var(--coral-soft); border: 1px solid rgba(211,92,55,0.22); border-radius: 12px; padding: 11px 14px;">
+          <p style="font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; color: var(--coral-dark);">3.38%</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); margin-top: 3px;">Click-through rate</p>
+        </div>
+        <div style="flex: 1; min-width: 130px; background: var(--coral-soft); border: 1px solid rgba(211,92,55,0.22); border-radius: 12px; padding: 11px 14px;">
+          <p style="font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; color: var(--coral-dark);">25+</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); margin-top: 3px;">Creatives shipped</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 24px 36px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+      <img src="proof-fbad-1.png" alt="AI Video Bootcamp — Make AI Videos That Grow Your Business" style="width: 100%; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this)" />
+      <img src="proof-fbad-2.png" alt="AI Influencer Bootcamp — Turn Your Brand Into an AI Influencer Machine" style="width: 100%; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this)" />
+      <img src="proof-fbad-3.png" alt="AI Video Bootcamp — Master AI Videos &amp; Photos for Business" style="width: 100%; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this)" />
+      <img src="proof-fbad-4.png" alt="AI Video Bootcamp — Create. Automate. Scale." style="width: 100%; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this)" />
+    </div>
+  </div>
+</div>
+
+<div class="proof-modal" id="proof-landing-pages" aria-hidden="true">
+  <div class="proof-backdrop" onclick="this.parentElement.classList.remove('open')"></div>
+  <div class="proof-card">
+    <button class="proof-close" onclick="this.closest('.proof-modal').classList.remove('open')" aria-label="Close">&times;</button>
+    <div class="proof-body">
+      <p class="proof-label">AI CEOs &middot; Landing Page</p>
+      <h3>Bangkok AI Creator Workshop</h3>
+      <p>This very workshop has its own landing page &mdash; registration, countdown, benefits, testimonials, payment. Built with Claude in one session. No developers, no designers.</p>
+      <img src="proof-landing-page.png" alt="Bangkok AI Creator Workshop landing page" style="width: 100%; border-radius: 10px; margin: 12px 0;" />
+      <a class="proof-visit" href="https://bangkok.aicreatorworkshop.com/" target="_blank" rel="noopener">Visit the landing page &nearr;</a>
+
+      <p class="proof-label" style="margin-top: 26px;">AI CEOs &middot; Landing Page 2</p>
+      <h3>Build Your Own Tool &mdash; Bangkok</h3>
+      <p>A second workshop, a second page. Same process, built start to finish with Claude &mdash; hero, offer, pricing, checkout.</p>
+      <img src="proof-tool-workshop.png" alt="Build Your Own Tool Bangkok landing page" style="width: 100%; border-radius: 10px; margin: 12px 0;" />
+      <a class="proof-visit" href="https://tool-workshop.pages.dev/" target="_blank" rel="noopener">Visit tool-workshop.pages.dev &nearr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- 15. ORG CHART -->
+<div class="slide" id="s15" style="padding: 0;">
+  <img src="slide-22-ai-ceo.png" alt="The AI CEO — You command. They execute. Builder (Tools &amp; Apps), Analyst (Data &amp; Reports), Automator (Workflows), Content Pro (Viral Strategy), Support (Customers)." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- AI WON'T REPLACE YOU -->
+<div class="slide" style="padding: 0;">
+  <img src="slide-24-will-ai-replace.png" alt="The Fear Everyone Has — Will AI replace me? Jensen Huang and Karim Lakhani quotes. The people in this room? You're on the right side." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 16. AI vs REAL TEAM -->
+<div class="slide" id="s16" style="padding: 0;">
+  <img src="slide-25-benefits.png" alt="Benefits of owning an AI team — ฿700/month, works 24/7, learns in seconds, never quits, scales instantly, does exactly what you say." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 17. #1 SKILL -->
+<div class="slide" id="s17" style="padding: 0;">
+  <img src="slide-26-1-skill.png" alt="Your #1 skill in 2026? Learning how to communicate with your AI team. Tell them what you want. They build it. You grow." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+</div>
+
+<!-- 18. EXCITED? -->
+<div class="slide" id="s18">
+  <p class="big-text">Who is <span class="purple">excited</span> to learn<br>some of this today?</p>
+  
+</div>
+
+<!-- 18.5 THE CLAUDE PYRAMID - KICKOFF -->
+<div class="slide" style="padding: 0;">
+  <img src="claude-pyramid.png" alt="The Claude Pyramid — Let's Climb. Three levels, we start at the bottom and work our way up. Level 1 Know Claude, Level 2 Work with Claude, Level 3 Build with Claude." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 20. CHAT VS COWORK VS CLAUDE CODE -->
+<div class="slide static-art-slide" id="s20" style="padding: 0;">
+  <img src="assets/claude-chat-cowork-code-comparison-2026.png" alt="One AI, three ways to work: Chat means think with me, Cowork means do this for me, and Claude Code means build this for me." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 20.5 WHICH CLAUDE MODE SHOULD I OPEN? -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/claude-mode-decision-guide-2026.png" alt="Start with the output you want: open Chat for an answer or draft, Cowork for finished business work, and Claude Code for a system that keeps working." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 21. CHAT = SHOW -->
+<div class="slide" id="s21" style="padding: 30px 40px;">
+  <p class="label">New Feature</p>
+  <p class="big-text" style="margin-bottom: 16px;">Chat now has <span class="purple">"Show"</span></p>
+  <p class="medium-text" style="margin-bottom: 20px; max-width: 700px;">Just say "Show me how X works" and Claude builds you an interactive visual. Try it right now.</p>
+  <img src="claude-show-feature.png" alt="Claude Show feature - interactive compound interest calculator" style="width: 100%; max-width: 850px; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.12);" />
+  <p class="small-text" style="margin-top: 12px;">"Show me how compound interest works" ... "Show me how my business expenses break down"</p>
+  
+</div>
+
+<!-- 22. TRY IT NOW -->
+<div class="slide" id="s22">
+  <p class="label">Your turn</p>
+  <p class="big-text" style="margin-bottom: 28px;">Open Claude. Type <span class="purple">"Show me..."</span></p>
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 800px; text-align: left;">
+    <div class="prompt-box" style="padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+      <p style="font-size: 15px;">&#128200; "Show me how compound interest works"</p>
+    </div>
+    <div class="prompt-box" style="padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+      <p style="font-size: 15px;">&#128176; "Show me how to calculate profit margin"</p>
+    </div>
+    <div class="prompt-box" style="padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+      <p style="font-size: 15px;">&#128197; "Show me a monthly budget planner"</p>
+    </div>
+    <div class="prompt-box" style="padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+      <p style="font-size: 15px;">&#127891; "Show me how the Thai tax brackets work"</p>
+    </div>
+    <div class="prompt-box" style="padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+      <p style="font-size: 15px;">&#128640; "Show me a customer journey funnel"</p>
+    </div>
+    <div class="prompt-box" style="padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+      <p style="font-size: 15px;">&#127916; "Show me how a film production timeline works"</p>
+    </div>
+  </div>
+  <p class="small-text" style="margin-top: 20px;">Pick one. Or make up your own. You have 3 minutes.</p>
+  
+</div>
+
+<!-- BREAK: SHOW -->
+<div class="slide">
+  <div class="try-it-icon">&#9997;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Take a Few Minutes</p>
+  <p class="medium-text">Keep playing with <strong>Show</strong>. Try different prompts.</p>
+  <p style="margin-top: 16px; font-size: 15px; color: var(--text-muted);">Ask Claude to show you something about YOUR business.</p>
+  
+</div>
+
+<!-- LEVEL 1 PART 2: TRANSITION -->
+<div class="slide" style="padding: 0;">
+  <div style="background: #F8F1E7; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 60px 80px;">
+    <p class="label" style="color: #E85D32; margin-bottom: 12px;">Still Level 1</p>
+    <p class="big-text" style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(36px, 5vw, 56px); margin-bottom: 16px;">3 More Moves to <span style="color: #E85D32;">Know Claude</span></p>
+    <p class="medium-text" style="max-width: 700px; margin-bottom: 32px;">Quick wins that make every future chat better.</p>
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;">
+      <div style="background: #fff; border: 2px solid #E85D32; border-radius: 14px; padding: 18px 28px; text-align: center; min-width: 180px;">
+        <div style="font-size: 36px; margin-bottom: 6px;">&#129504;</div>
+        <div style="font-family: 'Newsreader', Georgia, serif; font-weight: 800; font-size: 20px;">Memory</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Teach it who you are</div>
+      </div>
+      <div style="background: #fff; border: 2px solid #E85D32; border-radius: 14px; padding: 18px 28px; text-align: center; min-width: 180px;">
+        <div style="font-size: 36px; margin-bottom: 6px;">&#127912;</div>
+        <div style="font-family: 'Newsreader', Georgia, serif; font-weight: 800; font-size: 20px;">Claude Design</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Create visuals in one prompt</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRY MEMORY -->
+<div class="slide">
+  <p class="label">Your turn &middot; Memory</p>
+  <p class="big-text" style="margin-bottom: 20px;">Teach Claude <span class="purple">who you are</span>.</p>
+  <p class="medium-text" style="margin-bottom: 20px; max-width: 750px;">Do this once. Every future chat remembers your business, your voice, your customers.</p>
+  <div style="display: flex; flex-direction: column; gap: 10px; max-width: 780px; width: 100%; text-align: left;">
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 18px; font-size: 15px;"><strong>1.</strong> Open Claude Desktop &rarr; Settings &rarr; Capabilities &rarr; turn on <strong>Memory</strong></div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 18px; font-size: 15px;"><strong>2.</strong> Start a new chat and paste the prompt below. Fill in your details.</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 18px; font-size: 15px;"><strong>3.</strong> Open a fresh chat and ask: "Write me a short LinkedIn post." Watch it sound like <em>you</em>.</div>
+  </div>
+  <div class="prompt-box" style="margin-top: 20px; max-width: 780px;">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    Remember this about me and my business: I run [business name], a [what you do] for [your customers]. My tone is [e.g. friendly, direct, no-jargon]. My main offer is [your offer]. Save this and use it in every future chat we have.
+  </div>
+  
+</div>
+
+<!-- TRY CLAUDE DESIGN -->
+<div class="slide">
+  <p class="label">Your turn &middot; Claude Design</p>
+  <p class="big-text" style="margin-bottom: 20px;">Make a visual in <span class="purple">one prompt</span>.</p>
+  <p class="medium-text" style="margin-bottom: 20px; max-width: 750px;">No Canva. No Figma. Describe it, Claude designs it, you edit live.</p>
+  <div style="display: flex; flex-direction: column; gap: 10px; max-width: 780px; width: 100%; text-align: left;">
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 18px; font-size: 15px;"><strong>1.</strong> Go to <strong>claude.ai/design</strong> (or open Design from Claude Desktop)</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 18px; font-size: 15px;"><strong>2.</strong> Paste a prompt below. Swap in your business.</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 18px; font-size: 15px;"><strong>3.</strong> Tweak colors, copy, layout until it's yours. Download it.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 780px; margin-top: 20px; text-align: left;">
+    <div class="prompt-box" style="padding: 14px 18px; background: var(--card-bg); border-radius: 12px; font-size: 14px; border-left: 3px solid var(--purple);">
+      &#128241; "Design an Instagram post announcing our weekend promo for [business]."
+    </div>
+    <div class="prompt-box" style="padding: 14px 18px; background: var(--card-bg); border-radius: 12px; font-size: 14px; border-left: 3px solid var(--purple);">
+      &#127891; "Create a simple one-page menu for my cafe with 6 items and prices."
+    </div>
+  </div>
+  <div style="position: absolute; right: 38px; top: 50%; transform: translateY(-50%); width: clamp(230px, 27vw, 400px);">
+    <p style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--coral); margin-bottom: 8px; text-align: left;">Built the same way &darr;</p>
+    <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 14px 38px rgba(0,0,0,0.20); border: 1px solid var(--border); background: #fff;">
+      <div style="display: flex; align-items: center; gap: 5px; padding: 8px 11px; background: #EDEAE2; border-bottom: 1px solid var(--border);">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #ff5f57;"></span>
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #febc2e;"></span>
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #28c840;"></span>
+        <span style="flex: 1; margin-left: 8px; font-family: 'Inter', sans-serif; font-size: 9.5px; font-weight: 600; color: var(--text-muted); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">tool.aicreatorworkshop.com</span>
+      </div>
+      <img src="assets/student-proof-sources/tool-site-hero.png" alt="A full landing page designed with Claude - tool.aicreatorworkshop.com" style="width: 100%; display: block;" />
+    </div>
+    <p style="font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 13px; color: var(--text-muted); margin-top: 8px; text-align: left; line-height: 1.35;">A whole landing page &mdash; no designer, no developer.</p>
+  </div>
+  
+</div>
+
+<!-- BREAK: LEVEL 1 COMPLETE -->
+<div class="slide">
+  <div class="try-it-icon">&#9997;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Take a Few Minutes</p>
+  <p class="medium-text">Set up <strong>Memory</strong> with your business details. Try <strong>Design</strong> if you have time.</p>
+  <p style="margin-top: 16px; font-size: 15px; color: var(--text-muted);">Mike &amp; KruBow are here if you get stuck.</p>
+  
+</div>
+
+<!-- MODEL CHOOSER: INSERTED BEFORE COWORK -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/claude-model-chooser-2026.png" alt="Which Claude model should I use? Haiku 4.5 for quick errands, Sonnet 5 as the everyday default, Opus 4.8 for specialist work, and Fable 5 for the hardest long-running projects." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- USAGE WINDOWS: INSERTED BEFORE COWORK -->
+<div class="slide static-art-slide" style="padding: 0;">
+  <img src="assets/claude-usage-windows-2026.png" alt="Claude has two fuel tanks: a five-hour short-term usage window and a weekly long-term usage window." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 24. BLOCK 1 TITLE -->
+<div class="slide" id="s24" style="padding: 0;">
+  <img src="slide-block1-cowork.png" alt="Block 1 — Cowork: your 24/7 AI assistant that actually does the work." style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+  
+</div>
+
+<!-- 25. WHAT IS COWORK -->
+<div class="slide cw-slide" id="s25">
+  <p class="label">Block 1 &middot; Cowork</p>
+  <p class="big-text" style="margin-bottom: 8px; font-size: clamp(30px, 4vw, 56px);">What is <span class="purple">Cowork</span>?</p>
+  <p class="medium-text" style="margin-bottom: 30px; font-size: clamp(15px, 1.7vw, 22px); max-width: 800px;">A teammate that opens your files, does the work, and hands it back finished.</p>
+  <div class="cw-cards">
+    <div class="cw-card">
+      <div class="ico">&#128196;</div>
+      <h3>Real Files</h3>
+      <p>Excel, PowerPoint, PDF, images &mdash; it opens them, edits them, and gives them back.</p>
+    </div>
+    <div class="cw-card">
+      <div class="ico">&#128737;</div>
+      <h3>Safe Sandbox</h3>
+      <p>It works on a copy. Nothing can break, nothing touches your originals.</p>
+    </div>
+    <div class="cw-card">
+      <div class="ico">&#9889;</div>
+      <h3>30-Second Freelancer</h3>
+      <p>Describe the job, walk away, come back to finished work.</p>
+    </div>
+  </div>
+  
+</div>
+
+<!-- CONNECTORS - WHAT -->
+<div class="slide" style="padding: 30px 60px;">
+  <p class="big-text" style="margin-bottom: 8px; font-size: clamp(24px, 3.5vw, 40px);">Connect Claude to your <span class="purple">real tools</span></p>
+  <p class="medium-text" style="margin-bottom: 16px;">Connectors let Cowork read, write, and act inside the apps you already use.</p>
+  <img src="cowork-connectors-list.png" alt="Cowork Connectors" style="max-width: 65%; max-height: 45vh; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.12);" />
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; max-width: 800px;">
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Gmail</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Google Calendar</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Notion</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Canva</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Slack</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">HubSpot</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Google Drive</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Asana</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">Figma</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;">+ more</div>
+  </div>
+</div>
+
+<!-- CONNECTORS - HOW IT WORKS -->
+<div class="slide" style="padding: 30px 50px;">
+  <p class="big-text" style="margin-bottom: 8px; font-size: clamp(22px, 3vw, 36px);">How Connectors Work</p>
+  <p class="medium-text" style="margin-bottom: 16px;">Add a connector once. Claude can use it in any task automatically.</p>
+  <div style="display: flex; gap: 24px; align-items: flex-start; max-width: 1100px; width: 100%;">
+    <div style="flex: 1; text-align: center;">
+      <p style="font-size: 14px; font-weight: 600; color: var(--purple); margin-bottom: 8px;">1. Set up connectors in Customize</p>
+      <img src="cowork-connectors-panel.png" alt="Connectors panel" style="width: 100%; border-radius: 10px; box-shadow: 0 3px 16px rgba(0,0,0,0.1);" />
+    </div>
+    <div style="flex: 1; text-align: center;">
+      <p style="font-size: 14px; font-weight: 600; color: var(--purple); margin-bottom: 8px;">2. Claude uses them in your tasks</p>
+      <img src="cowork-connectors-task.png" alt="Connectors in action" style="width: 100%; border-radius: 10px; box-shadow: 0 3px 16px rgba(0,0,0,0.1);" />
+    </div>
+  </div>
+  <p style="font-size: 14px; color: var(--text-muted); margin-top: 12px;">Example: "Summarize my important emails" ... Claude connects to Gmail, reads your inbox, and hands you a clean summary with draft replies.</p>
+</div>
+
+<!-- 31. HANDS-ON: GMAIL -->
+<div class="slide cw-slide" id="s31">
+  <p class="label">Let's Try Together</p>
+  <p class="big-text" style="margin-bottom: 22px; font-size: clamp(28px, 3.7vw, 46px);">&#128231; Try the <span class="purple">Gmail</span> Connector</p>
+
+  <div class="tryit-steps">
+    <div class="tryit-step">
+      <div class="tryit-num">1</div>
+      <div class="tryit-body">
+        <h4>ADD THE CONNECTOR</h4>
+        <p><span class="tryit-path">Cowork</span> &rarr; <span class="tryit-path">Customize</span> &rarr; <span class="tryit-path">Connectors</span> &rarr; find <strong>Gmail</strong> &rarr; click <strong>+</strong> &rarr; sign in to Google</p>
+      </div>
+    </div>
+    <div class="tryit-step">
+      <div class="tryit-num">2</div>
+      <div class="tryit-body">
+        <h4>START A NEW TASK</h4>
+        <p>Click <span class="tryit-path">New task</span> in the sidebar. Check that Gmail shows in your connectors.</p>
+      </div>
+    </div>
+    <div class="tryit-step">
+      <div class="tryit-num">3</div>
+      <div class="tryit-prompt">
+        <p class="tag">Paste this prompt</p>
+        <p class="q">Summarize my important emails from the last 48 hours. Group them by sender, flag anything that needs a reply today, and tell me what I can safely ignore. Then draft quick replies for the top 3.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="tryit-foot">About 30 seconds &mdash; your whole inbox sorted, with replies ready to send.</p>
+  
+</div>
+
+<!-- 32. HANDS-ON: CANVA -->
+<div class="slide cw-slide" id="s32">
+  <p class="label">Let's Try Together</p>
+  <p class="big-text" style="margin-bottom: 22px; font-size: clamp(28px, 3.7vw, 46px);">&#127912; Try the <span class="purple">Canva</span> Connector</p>
+
+  <div class="tryit-steps">
+    <div class="tryit-step">
+      <div class="tryit-num">1</div>
+      <div class="tryit-body">
+        <h4>ADD THE CONNECTOR</h4>
+        <p><span class="tryit-path">Cowork</span> &rarr; <span class="tryit-path">Customize</span> &rarr; <span class="tryit-path">Connectors</span> &rarr; find <strong>Canva</strong> &rarr; click <strong>+</strong> &rarr; log in to Canva</p>
+      </div>
+    </div>
+    <div class="tryit-step">
+      <div class="tryit-num">2</div>
+      <div class="tryit-body">
+        <h4>START A NEW TASK</h4>
+        <p>Click <span class="tryit-path">New task</span>. Check that Canva shows in your connectors.</p>
+      </div>
+    </div>
+    <div class="tryit-step">
+      <div class="tryit-num">3</div>
+      <div class="tryit-prompt">
+        <p class="tag">Paste this prompt</p>
+        <p class="q">Create a professional Instagram post for my business [your business name]. Use Canva to design it. The post should announce [a promotion, event, or new product]. Use modern, clean design with bold text.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="tryit-foot">Claude designs it straight into Canva &mdash; open your account and keep editing.</p>
+  
+</div>
+
+<!-- BREAK: CONNECTORS -->
+<div class="slide">
+  <div class="brk-card">
+    <span class="brk-chip">Take a few minutes</span>
+    <p class="brk-title">Let it finish.</p>
+    <p class="brk-sub">Wait for your <strong>Gmail</strong> or <strong>Canva</strong> result to land &mdash; then show your neighbour what you made.</p>
+    <p class="brk-help">Done early? Add one more connector and try it. &nbsp;&middot;&nbsp; Mike &amp; KruBow are walking the room.</p>
+  </div>
+  
+</div>
+
+<!-- ===================== POWER MCP SECTION ===================== -->
+
+<!-- POWER MCP 1: OVERVIEW -->
+<div class="slide" style="padding: 28px 56px;">
+  <p class="label">Level Up &middot; Power Tools</p>
+  <p class="big-text" style="margin-bottom: 6px; font-size: clamp(24px, 3.4vw, 42px);">The 3 tools I use to run my <span class="purple">entire business</span></p>
+  <p class="medium-text" style="margin-bottom: 26px; font-size: clamp(16px, 1.9vw, 24px);">These aren't built-in &mdash; you add them once. Then Claude can <strong>create, advertise, and run your social</strong> for you.</p>
+  <div style="display: flex; gap: 18px; max-width: 1140px; width: 100%; align-items: stretch;">
+    <div style="flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: left; box-shadow: 0 4px 18px rgba(0,0,0,0.05);">
+      <div style="width: 52px; height: 52px; border-radius: 13px; background: #0f0f0f; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 14px;">&#127916;</div>
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px;">Higgsfield</h3>
+      <p style="font-size: 12px; font-weight: 700; color: #0f0f0f; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Photos &amp; Videos</p>
+      <p style="font-size: 15px; color: var(--text-light); line-height: 1.5;">Create scroll-stopping <strong>images &amp; videos right inside Claude</strong>. Describe it &mdash; it generates it.</p>
+    </div>
+    <div style="flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: left; box-shadow: 0 4px 18px rgba(0,0,0,0.05);">
+      <div style="width: 52px; height: 52px; border-radius: 13px; background: #0866FF; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 14px;">&#128216;</div>
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px;">Meta Ads</h3>
+      <p style="font-size: 12px; font-weight: 700; color: #0866FF; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Run Your Ads</p>
+      <p style="font-size: 15px; color: var(--text-light); line-height: 1.5;">Run <strong>all your Facebook &amp; Instagram ads from chat</strong>. <strong>No need to be an ads expert</strong> &mdash; just ask.</p>
+    </div>
+    <div style="flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: left; box-shadow: 0 4px 18px rgba(0,0,0,0.05);">
+      <div style="width: 52px; height: 52px; border-radius: 13px; background: #6C3FC5; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 14px;">&#128279;</div>
+      <h3 style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px;">Composio</h3>
+      <p style="font-size: 12px; font-weight: 700; color: #6C3FC5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Connect Everything</p>
+      <p style="font-size: 15px; color: var(--text-light); line-height: 1.5;">Plug Claude into <strong>literally every app you use</strong> &mdash; socials, inbox, CRM, docs. One connector, <strong>hundreds of tools</strong> unlocked.</p>
+    </div>
+  </div>
+  
+</div>
+
+<!-- POWER MCP 2: HOW TO INSTALL + URLS -->
+<div class="slide" style="padding: 26px 56px;">
+  <p class="big-text" style="margin-bottom: 6px; font-size: clamp(22px, 3vw, 38px);">Add them once &mdash; <span class="purple">~2 minutes each</span></p>
+  <p class="medium-text" style="margin-bottom: 22px; font-size: clamp(16px, 1.8vw, 22px);">These are <strong>custom connectors</strong>. Gmail and Canva you just added from Claude's built-in connector search &mdash; these three you add yourself by pasting a link. Same steps for all three: copy, paste, log in.</p>
+  <div style="display: flex; gap: 22px; max-width: 1140px; width: 100%; align-items: stretch;">
+    <div style="flex: 1.05; background: #1A1A1A; color: #fff; border-radius: 16px; padding: 24px 26px; text-align: left;">
+      <p style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #D35C37; margin-bottom: 12px;">&#128205; Do this once per tool</p>
+      <ol style="padding-left: 20px; line-height: 1.95; font-size: 15.5px;">
+        <li>Open <strong>Claude</strong> &rarr; <strong>Settings</strong></li>
+        <li>Go to <strong>Connectors</strong> (Integrations)</li>
+        <li>Click <strong>+ Add custom connector</strong></li>
+        <li>Paste a <strong>URL</strong> &rarr; <strong>Connect</strong></li>
+        <li>Log in if asked <span style="background: #D35C37; padding: 1px 9px; border-radius: 6px; font-weight: 700; font-size: 13px;">&#10003; Done</span></li>
+      </ol>
+    </div>
+    <div style="flex: 1.1; display: flex; flex-direction: column; gap: 12px;">
+      <div style="background: #F0EDE4; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div style="text-align: left; min-width: 0;">
+          <p style="font-size: 12px; font-weight: 800; margin-bottom: 2px;">&#127916; Higgsfield</p>
+          <p style="font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: var(--text); word-break: break-all;">https://mcp.higgsfield.ai/mcp</p>
+        </div>
+        <button class="mcp-copy" onclick="copyMcpUrl(this, 'https://mcp.higgsfield.ai/mcp')" style="background: #D35C37; color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; font-family: 'Inter', sans-serif;">Copy</button>
+      </div>
+      <div style="background: #F0EDE4; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div style="text-align: left; min-width: 0;">
+          <p style="font-size: 12px; font-weight: 800; margin-bottom: 2px;">&#128216; Meta Ads</p>
+          <p style="font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: var(--text); word-break: break-all;">https://mcp.facebook.com/ads</p>
+        </div>
+        <button class="mcp-copy" onclick="copyMcpUrl(this, 'https://mcp.facebook.com/ads')" style="background: #D35C37; color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; font-family: 'Inter', sans-serif;">Copy</button>
+      </div>
+      <div style="background: #1A1A1A; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div style="text-align: left; min-width: 0;">
+          <p style="font-size: 12px; font-weight: 800; margin-bottom: 2px; color: #fff;">&#128268; Composio <span style="background: #D35C37; color: #fff; padding: 1px 7px; border-radius: 5px; font-size: 10px; letter-spacing: 0.5px; vertical-align: middle;">EVERYTHING ELSE</span></p>
+          <p style="font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: #F0EDE4; word-break: break-all;">https://connect.composio.dev/mcp</p>
+        </div>
+        <button class="mcp-copy" onclick="copyMcpUrl(this, 'https://connect.composio.dev/mcp')" style="background: #D35C37; color: #fff; border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; font-family: 'Inter', sans-serif;">Copy</button>
+      </div>
+    </div>
+  </div>
+  <p style="font-size: 14px; color: var(--text-muted); margin-top: 16px;"><strong style="color: var(--text);">&#128268; Composio</strong> connects Gmail, Sheets, Notion, Slack, Calendar, HubSpot &mdash; 250+ apps, pretty much anything you can imagine. Add it exactly like the others: copy the link, paste into Claude, log in.</p>
+  
+</div>
+
+<!-- POWER MCP 3: HIGGSFIELD DETAIL -->
+<div class="slide" style="padding: 34px 60px;">
+  <div style="max-width: 880px; width: 100%;">
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+      <div style="width: 60px; height: 60px; border-radius: 15px; background: #0f0f0f; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;">&#127916;</div>
+      <div style="text-align: left;">
+        <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; line-height: 1;">Higgsfield</h3>
+        <p style="font-size: 15px; color: var(--text-muted); font-weight: 600;">AI photos, videos &amp; audio &mdash; inside Claude</p>
+      </div>
+    </div>
+    <p class="medium-text" style="text-align: left; font-size: clamp(17px, 1.9vw, 24px); margin-bottom: 20px;">Turn a sentence into a finished video or product photo. <strong>No camera, no editor, no crew.</strong></p>
+    <div style="display: flex; gap: 16px;">
+      <div style="flex: 1.15; background: #F0EDE4; border-radius: 12px; padding: 16px 18px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px;">Paste in Claude</p>
+        <p style="font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; word-break: break-all;">https://mcp.higgsfield.ai/mcp</p>
+      </div>
+      <div style="flex: 1; background: #f0fdf4; border-radius: 12px; padding: 16px 18px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--green); margin-bottom: 6px;">Need an account?</p>
+        <ol style="padding-left: 16px; font-size: 14px; line-height: 1.7; color: var(--text-light);">
+          <li>Sign up free at <strong>higgsfield.ai</strong></li>
+          <li>Paste the URL in Claude &rarr; Connect</li>
+          <li>Log in on the popup</li>
+        </ol>
+      </div>
+    </div>
+    <div class="prompt-box" style="text-align: left; margin-top: 18px;">
+      <strong style="color: var(--purple);">Try this:</strong> Create a 5-second video ad for my business [describe it] &mdash; cinematic, bright, with my product as the hero shot.
+    </div>
+  </div>
+  
+</div>
+
+<!-- POWER MCP 4: META ADS DETAIL -->
+<div class="slide" style="padding: 34px 60px;">
+  <div style="max-width: 880px; width: 100%;">
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+      <div style="width: 60px; height: 60px; border-radius: 15px; background: #0866FF; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;">&#128216;</div>
+      <div style="text-align: left;">
+        <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; line-height: 1;">Meta Ads</h3>
+        <p style="font-size: 15px; color: var(--text-muted); font-weight: 600;">Facebook &amp; Instagram ads &mdash; from chat</p>
+      </div>
+    </div>
+    <p class="medium-text" style="text-align: left; font-size: clamp(17px, 1.9vw, 24px); margin-bottom: 20px;">Launch and manage campaigns by just talking to Claude. <strong>You don't need to be an ads expert</strong> &mdash; Claude is.</p>
+    <div style="display: flex; gap: 16px;">
+      <div style="flex: 1.15; background: #F0EDE4; border-radius: 12px; padding: 16px 18px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px;">Paste in Claude</p>
+        <p style="font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; word-break: break-all;">https://mcp.facebook.com/ads</p>
+      </div>
+      <div style="flex: 1; background: #eff6ff; border-radius: 12px; padding: 16px 18px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #0866FF; margin-bottom: 6px;">You'll need</p>
+        <ol style="padding-left: 16px; font-size: 14px; line-height: 1.7; color: var(--text-light);">
+          <li>A <strong>Facebook</strong> account with an Ad Account</li>
+          <li>Paste the URL in Claude &rarr; Connect</li>
+          <li>Log in &amp; grant access to your Ad Account</li>
+        </ol>
+      </div>
+    </div>
+    <div class="prompt-box" style="text-align: left; margin-top: 18px;">
+      <strong style="color: var(--purple);">Try this:</strong> Set up a Facebook ad campaign for my business [describe it]. Target [your customer], budget $10/day, and write 3 ad variations for me to approve.
+    </div>
+  </div>
+  
+</div>
+
+<!-- POWER MCP 5: COMPOSIO DETAIL -->
+<div class="slide" style="padding: 34px 60px;">
+  <div style="max-width: 880px; width: 100%;">
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+      <div style="width: 60px; height: 60px; border-radius: 15px; background: #6C3FC5; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;">&#128279;</div>
+      <div style="text-align: left;">
+        <h3 style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 3.6vw, 46px); font-weight: 700; line-height: 1;">Composio</h3>
+        <p style="font-size: 15px; color: var(--text-muted); font-weight: 600;">One connector &mdash; hundreds of apps</p>
+      </div>
+    </div>
+    <p class="medium-text" style="text-align: left; font-size: clamp(17px, 1.9vw, 24px); margin-bottom: 18px;">This is the big one. Plug Claude into <strong>literally everything else you use</strong> &mdash; your socials, inbox, CRM, calendar, docs and sheets.</p>
+    <div style="display: flex; gap: 16px;">
+      <div style="flex: 1.15; background: #F0EDE4; border-radius: 12px; padding: 16px 18px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px;">Paste in Claude</p>
+        <p style="font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; word-break: break-all;">https://connect.composio.dev/mcp</p>
+      </div>
+      <div style="flex: 1; background: #f6f2ff; border-radius: 12px; padding: 16px 18px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #6C3FC5; margin-bottom: 6px;">Need an account?</p>
+        <ol style="padding-left: 16px; font-size: 14px; line-height: 1.7; color: var(--text-light);">
+          <li>Create a free account at <strong>composio.dev</strong></li>
+          <li>Connect the apps you use inside Composio</li>
+          <li>Paste the URL in Claude &rarr; Connect</li>
+        </ol>
+      </div>
+    </div>
+    <div class="prompt-box" style="text-align: left; margin-top: 18px;">
+      <strong style="color: var(--purple);">Try this:</strong> Check my unread messages across every account you can reach, then draft a friendly reply to each one for me to approve.
+    </div>
+  </div>
+  
+</div>
+
+<script>
+  function copyMcpUrl(btn, url) {
+    navigator.clipboard.writeText(url).then(function () {
+      btn.textContent = 'Copied!';
+      btn.style.background = '#22c55e';
+      setTimeout(function () { btn.textContent = 'Copy'; btn.style.background = '#D35C37'; }, 1800);
+    });
+  }
+</script>
+
+<!-- 31. COWORK USE CASES INTRO -->
+<div class="slide" id="s31">
+  <p class="label">Cowork Power Moves</p>
+  <p class="big-text">8 Things You Can Do<br>Right Now in Cowork</p>
+  <p class="medium-text" style="margin-top: 16px;">I'll demo each one. Then you try.</p>
+</div>
+
+<!-- 32. USE CASE 1: DIGITAL JANITOR -->
+<div class="slide" id="s32">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 1</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Digital Janitor</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Claude reads every file in a messy folder, understands what each one is, renames them, and organizes into subfolders.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">Under 1 minute. Everyone has a messy folder.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#128451;</div>
+  </div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="sample-messy-files.txt" download style="display: inline-block; background: var(--purple); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;">&#11015; Download Messy Files List</a>
+    <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">20 files with ugly names. Upload this to Cowork.</p>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Look at this file list. Read each description to understand what each file actually is. Rename every file with a clear, descriptive name. Then organize them into logical folders (Documents, Images, Spreadsheets, Receipts, etc). Show me the before and after.
+  </div>
+</div>
+
+<!-- 33. USE CASE 2: DATA → CHARTS -->
+<div class="slide" id="s33">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 2</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Data &#8594; Charts</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Upload any spreadsheet or CSV. Claude writes Python, runs it, and gives you professional charts + a full report. No coding needed.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">Works with 50,000+ rows. 3 minutes.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#128202;</div>
+  </div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="sample-sales-data.csv" download style="display: inline-block; background: var(--purple); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;">&#11015; Download Sample CSV</a>
+    <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">35 rows of Thai business sales data. Upload this to Cowork.</p>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Analyze this sales data CSV. Create bar charts for revenue by month, a line chart for trends, and a pie chart for categories. Write a 1-page executive summary with key insights. Save everything as files I can download.
+  </div>
+</div>
+
+<!-- 34. USE CASE 3: BULK INVOICES -->
+<div class="slide" id="s34">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 3</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Bulk Invoice Processing</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Drop 50+ PDF invoices. Claude reads every one, extracts the data (date, amount, vendor), creates a master spreadsheet, and organizes the files.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">50 invoices in 5 minutes vs. hours by hand.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#128196;</div>
+  </div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="sample-invoices.html" download style="display: inline-block; background: var(--purple); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;">&#11015; Download Sample Invoices</a>
+    <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">8 realistic Thai business invoices. Upload to Cowork.</p>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Process all the invoices in this file. For each one, extract: invoice number, vendor name, date, due date, and total amount (THB). Create a master CSV spreadsheet with all the data. Add a column for payment status. Sort by date.
+  </div>
+</div>
+
+<!-- TRY: DATA CHARTS -->
+<div class="slide">
+  <div class="try-it-icon">&#128202;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Try It Now</p>
+  <p class="medium-text" style="margin-bottom: 16px;">Download the CSV. Upload it to Cowork. Get instant charts.</p>
+  <div style="text-align: center;">
+    <a href="sample-sales-data.csv" download style="display: inline-block; background: var(--purple); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;">&#11015; Download Sample CSV</a>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 700px;">
+    <strong style="color: var(--purple);">Paste this:</strong> Analyze this sales data. Create charts for revenue by month and by category. Write a short summary with the key insights. Save as downloadable files.
+  </div>
+  <p style="margin-top: 12px; font-size: 14px; color: var(--text-muted);">While that runs, I'll show the next use case.</p>
+  
+</div>
+
+<!-- 35. USE CASE 4: CRM PIPELINE -->
+<div class="slide" id="s35">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 4</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Customer List &#8594; Visual CRM</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Drop a list of your customers or leads. Claude builds a drag-and-drop pipeline board with stages like New, Contacted, Proposal, Won, Lost. A full CRM from a simple list.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">No Salesforce. No HubSpot. Just your data + Claude.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#127919;</div>
+  </div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="sample-customers.csv" download style="display: inline-block; background: var(--purple); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;">&#11015; Download Sample Customers</a>
+    <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">15 customers with deal values, stages, and notes. Upload this to Cowork.</p>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Build me a visual CRM pipeline as a single HTML file. Use this customer list: [paste your names]. Create a Kanban board with columns: New Lead, Contacted, Proposal Sent, Negotiating, Won, Lost. Make each card draggable between columns. Show customer name, business, deal value, and last contact date. Add a button to add new leads. Make it look modern and professional.
+  </div>
+</div>
+
+<!-- TRY: CRM PIPELINE -->
+<div class="slide">
+  <div class="try-it-icon">&#127919;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Try It Now</p>
+  <p class="medium-text" style="margin-bottom: 16px;">Download the customer list. Upload it. Get a visual CRM.</p>
+  <div style="text-align: center;">
+    <a href="sample-customers.csv" download style="display: inline-block; background: var(--purple); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;">&#11015; Download Sample Customers</a>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 700px;">
+    <strong style="color: var(--purple);">Paste this:</strong> Build me a visual CRM pipeline from this customer data. Create a Kanban board with columns: New Lead, Contacted, Proposal, Won, Lost. Make each card show name, deal value, and status. Make it drag-and-drop. Save as an HTML file.
+  </div>
+  <p style="margin-top: 12px; font-size: 14px; color: var(--text-muted);">This one takes 1-2 minutes. Check your Data Charts result while you wait.</p>
+  
+</div>
+
+<!-- 36. USE CASE 5: NEWSLETTER -->
+<div class="slide" id="s36">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 5</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Newsletter Generator</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Tell Claude about your business and upcoming events. It creates a fully designed HTML newsletter email, ready to copy into your email tool and send.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">A 30-minute task done in 2 minutes.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#128231;</div>
+  </div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="sample-business-brief.txt" download style="display: inline-block; background: var(--purple); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;">&#11015; Download Business Brief</a>
+    <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">Sample cafe business info. Or describe your own business.</p>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Read this business brief. Create a professional HTML newsletter email with: a welcome header, main announcement (new menu), special offer section (15% off catering), CTA button, and footer. Use the brand colors from the brief. Make it ready to paste into Gmail or Mailchimp.
+  </div>
+</div>
+
+<!-- 37. USE CASE 6: BUILD A WEBSITE -->
+<div class="slide" id="s37">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 6</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Build a Website</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Describe your business. Claude builds a complete website with hero section, about, services, contact form. One HTML file you can open instantly.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">From zero to live website in 10 minutes.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#127760;</div>
+  </div>
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="sample-business-brief.txt" download style="display: inline-block; background: var(--purple); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;">&#11015; Download Business Brief</a>
+    <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">Same business brief. Or describe your own business in the prompt.</p>
+  </div>
+  <div class="prompt-box" style="margin-top: 16px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Read this business brief. Build me a complete one-page website with: hero section with headline and tagline, about section, menu/services with prices, 3 customer testimonials, location + contact info, and mobile responsive design. Use the brand colors from the brief. Save as a single HTML file.
+  </div>
+</div>
+
+<!-- 38. USE CASE 7: MEETING NOTES -->
+<div class="slide" id="s38">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 7</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Meeting Notes &#8594; Action Items</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Paste any meeting, call, or voice note. Claude gives you a clean summary, the decisions made, and a to-do list with who owns what.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">Never write up notes by hand again.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#127908;</div>
+  </div>
+  <div class="prompt-box" style="margin-top: 24px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Here are my messy meeting notes: [paste them]. Turn this into a clean summary with 3 sections: Key Decisions, Action Items (with owner and due date), and Open Questions. Keep it short and skimmable.
+  </div>
+</div>
+
+<!-- 39. USE CASE 8: PROPOSAL / QUOTE -->
+<div class="slide" id="s39">
+  <div style="display: flex; align-items: flex-start; gap: 40px; max-width: 900px; text-align: left;">
+    <div style="flex: 1;">
+      <p class="label" style="text-align: left;">Use Case 8</p>
+      <p class="big-text" style="font-size: clamp(28px, 4vw, 44px); text-align: left;">Proposal &amp; Quote Generator</p>
+      <p class="medium-text" style="margin-top: 12px; text-align: left;">Describe the job in one line. Claude writes a professional, branded proposal with scope, timeline, and pricing &mdash; a clean document ready to send.</p>
+      <p style="margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 600;">Close deals while your competitors are still typing.</p>
+    </div>
+    <div style="font-size: 80px; line-height: 1;">&#128196;</div>
+  </div>
+  <div class="prompt-box" style="margin-top: 24px; max-width: 900px; text-align: left;">
+    <strong style="color: var(--purple);">Prompt:</strong> Write a professional proposal for [client] for [describe the project]. Include: a short intro, scope of work, timeline, 3 pricing options (good / better / best in THB), and next steps. Make it look clean and branded. Save as an HTML file I can send or print.
+  </div>
+</div>
+
+<!-- TRY: WEBSITE OR NEWSLETTER -->
+<div class="slide">
+  <div class="try-it-icon">&#127760;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Try It Now</p>
+  <p class="medium-text" style="margin-bottom: 16px;">Pick one. Customize the prompt for YOUR business.</p>
+  <div style="display: flex; gap: 16px; max-width: 800px; width: 100%;">
+    <div class="prompt-box" style="flex: 1; margin-top: 0;">
+      <strong style="color: var(--purple);">&#128231; Newsletter</strong><br><br>
+      Create a professional HTML newsletter for my [business type]. Include a welcome, 3 highlights about [your topics], and a CTA button. Make it ready to paste into Gmail.
+    </div>
+    <div class="prompt-box" style="flex: 1; margin-top: 0;">
+      <strong style="color: var(--purple);">&#127760; Website</strong><br><br>
+      Build me a one-page website for my [business] called [name]. Include hero, about, 3 services, testimonials, and contact form. Use [your color]. Save as HTML.
+    </div>
+  </div>
+  <p style="margin-top: 12px; font-size: 14px; color: var(--text-muted);">Open a new Cowork task. Paste. Customize. Go.</p>
+  
+</div>
+
+<!-- BREAK: SHARE RESULTS -->
+<div class="slide">
+  <div class="try-it-icon">&#9997;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Take a Few Minutes</p>
+  <p class="medium-text">Check all your results. Download the files. Open them.</p>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px;">
+    <div style="background: var(--card-bg); border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 600;">&#128202; Charts done?</div>
+    <div style="background: var(--card-bg); border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 600;">&#127919; CRM done?</div>
+    <div style="background: var(--card-bg); border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 600;">&#128231; Newsletter done?</div>
+    <div style="background: var(--card-bg); border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 600;">&#127760; Website done?</div>
+  </div>
+  <p style="margin-top: 16px; font-size: 15px; color: var(--text-muted);">Show your neighbor the coolest thing you made. Who wants to share with the room?</p>
+  
+</div>
+
+<!-- LUNCH BREAK -->
+<div class="slide">
+  <p style="font-size: 64px; margin-bottom: 16px;">&#127860;</p>
+  <p class="big-text" style="margin-bottom: 12px;">Lunch Break</p>
+  <p class="medium-text">Enjoy your meal. We'll continue at <strong>13:15</strong>.</p>
+  <p style="margin-top: 20px; font-size: 15px; color: var(--text-muted);">Feel free to keep playing with Claude while you eat.</p>
+  
+</div>
+
+<!-- Q&A 1 -->
+<div class="slide">
+  <p style="font-size: 64px; margin-bottom: 16px;">&#128587;</p>
+  <p class="big-text" style="margin-bottom: 12px;">Quick Q&A</p>
+  <p class="medium-text">Questions about anything so far?</p>
+  <div style="margin-top: 24px; max-width: 600px; text-align: left;">
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 20px; margin-bottom: 10px; font-size: 15px;">&#128172; Chat, Show, Cowork... anything unclear?</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 20px; margin-bottom: 10px; font-size: 15px;">&#128268; Connectors, Plugins... need help setting up?</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 20px; font-size: 15px;">&#129300; How would YOU use this in your business?</div>
+  </div>
+  
+</div>
+
+<!-- CONTENT CREATION SECTION TITLE -->
+<div class="slide">
+  <p class="label">Content Creation</p>
+  <p class="big-text">Create Viral Content<br>with <span class="purple">Proven Frameworks</span></p>
+  <p class="medium-text" style="margin-top: 20px;">Most people ask AI to "write a post" and get generic garbage.<br>We're going to give it a <strong>proven framework</strong> and get gold.</p>
+</div>
+
+<!-- CONTENT CREATION: THE PROBLEM -->
+<div class="slide">
+  <p class="big-text" style="margin-bottom: 28px;">Why Most AI Content <span class="red">Fails</span></p>
+  <div class="compare-row" style="max-width: 800px;">
+    <div class="compare-col" style="background: #fef2f2;">
+      <h3 style="color: var(--red);">&#10060; What people do</h3>
+      <ul>
+        <li>"Write me a social media post about my cafe"</li>
+        <li>Generic. Boring. Sounds like AI.</li>
+        <li>No hook. No structure. No emotion.</li>
+      </ul>
+    </div>
+    <div class="compare-col" style="background: #f0fdf4;">
+      <h3 style="color: var(--green);">&#9989; What we'll do</h3>
+      <ul>
+        <li>Give Claude a <strong>proven viral framework</strong></li>
+        <li>Feed it YOUR business details</li>
+        <li>Get a script that follows the same structure top creators use</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT CREATION: FRAMEWORKS -->
+<div class="slide" style="padding: 30px 50px;">
+  <p class="label">Your Secret Weapon</p>
+  <p class="big-text" style="margin-bottom: 16px; font-size: clamp(26px, 3.5vw, 42px);">12 Viral Script Frameworks</p>
+  <p class="medium-text" style="margin-bottom: 20px;">Download this PDF. Upload it to Claude. Ask it to pick the right framework for your business and write you a script.</p>
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 800px; margin-bottom: 20px;">
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#127775; Bandwagon</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128165; Contrarian</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128221; Listicle</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128100; Founder Story</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128161; How-To</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#127916; Organic</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128293; PAS</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128247; Ugly Ads</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128170; Objections</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#9878; Us vs Them</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#127873; Triple G</div>
+    <div style="background: var(--card-bg); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600;">&#128064; Tease</div>
+  </div>
+  <a href="scripting-frameworks-2026.pdf" download style="display: inline-block; background: var(--purple); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px;">&#11015; Download Scripting Frameworks PDF</a>
+  <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Save this. You'll use it every time you create content.</p>
+</div>
+
+<!-- CONTENT CREATION: HANDS-ON -->
+<div class="slide" style="padding: 40px 60px;">
+  <p class="label">Let's Try Together</p>
+  <p class="big-text" style="margin-bottom: 16px; font-size: clamp(28px, 4vw, 44px);">&#127916; Create Your Viral Script</p>
+  <div style="max-width: 800px; width: 100%;">
+    <div style="background: #f0fdf4; border-radius: 12px; padding: 16px 24px; margin-bottom: 16px; text-align: left;">
+      <p style="font-weight: 700; font-size: 16px; color: var(--green);">Step 1: Upload the PDF</p>
+      <p style="font-size: 14px; color: var(--text-light); margin-top: 4px;">Open Cowork. Attach the Scripting Frameworks PDF you just downloaded.</p>
+    </div>
+    <div class="prompt-box" style="text-align: left;">
+      <strong style="color: var(--purple);">Step 2: Paste this prompt</strong><br><br>
+      Read this scripting frameworks document. I run a [describe your business in 1-2 sentences]. Pick the best framework for my business and write me a 30-second video script I can use for social media. Make it feel natural, not salesy. Include the hook, body, and call to action.
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted); margin-top: 12px; text-align: center;">Claude will analyze all 12 frameworks and pick the best one for YOUR business.</p>
+  </div>
+  
+</div>
+
+<!-- BREAK: CONTENT CREATION -->
+<div class="slide">
+  <div class="try-it-icon">&#9997;</div>
+  <p class="big-text" style="margin-bottom: 12px;">Take a Few Minutes</p>
+  <p class="medium-text">Wait for your script. Read it. Ask Claude to tweak the tone or make another version.</p>
+  <p style="margin-top: 16px; font-size: 15px; color: var(--text-muted);">Try: "Make it more casual" or "Write a second version using the PAS framework"</p>
+  
+</div>
+
+<!-- Q&A 2 -->
+<div class="slide">
+  <p style="font-size: 64px; margin-bottom: 16px;">&#128587;</p>
+  <p class="big-text" style="margin-bottom: 12px;">Open Q&A</p>
+  <p class="medium-text">Ask me anything about what we covered today.</p>
+  <div style="margin-top: 24px; max-width: 600px; text-align: left;">
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 20px; margin-bottom: 10px; font-size: 15px;">&#9889; "How do I use this for [my specific business]?"</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 20px; margin-bottom: 10px; font-size: 15px;">&#128176; "What's the best use case to start with?"</div>
+    <div style="background: var(--card-bg); border-radius: 12px; padding: 14px 20px; font-size: 15px;">&#129300; "Can Claude do [something specific]?"</div>
+  </div>
+  
+</div>
+
+<!-- WHAT YOU LEARNED -->
+<div class="slide">
+  <p class="label">The Big Picture</p>
+  <p class="big-text" style="margin-bottom: 28px;">What You Built Today</p>
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 700px;">
+    <div class="card">
+      <div class="card-icon">&#128172;</div>
+      <h3>Chat + Show</h3>
+      <p>Interactive visuals from a simple prompt</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#128196;</div>
+      <h3>Cowork</h3>
+      <p>Real files, charts, websites, newsletters</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#128268;</div>
+      <h3>Connectors + Plugins</h3>
+      <p>Gmail, Canva, Excalidraw, 20+ apps</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#127916;</div>
+      <h3>Content Creation</h3>
+      <p>Viral scripts from proven frameworks</p>
+    </div>
+  </div>
+  <p class="medium-text" style="margin-top: 24px;">All of this for <strong>$20/month</strong>. No developer needed.</p>
+  
+</div>
+
+<!-- THANK YOU -->
+<div class="slide">
+  <p class="big-text" style="font-size: clamp(48px, 6vw, 80px);">Thank you.</p>
+  <p class="medium-text" style="margin-top: 20px;">Now go build something that makes money.</p>
+  <p class="subtitle" style="margin-top: 32px; font-weight: 600;">Jonny West &middot; Kantawee Saengsai &middot; Bow &middot; Mike</p>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<div class="nav">
+  <button class="nav-btn" onclick="prev()" aria-label="Previous">&larr;</button>
+  <span class="nav-counter" id="counter" onclick="jumpToSlide()" style="cursor: pointer;" title="Click to jump to a slide">1 / 150</span>
+  <button class="nav-btn" onclick="next()" aria-label="Next">&rarr;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function show(i) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(total - 1, i));
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + total;
+  }
+
+  function next() {
+    if (current === getStackSlideIndex()) {
+      if (revealNextStackItem()) return;
+    }
+    show(current + 1);
+  }
+  function prev() {
+    if (current - 1 === getStackSlideIndex()) resetStack();
+    show(current - 1);
+  }
+  function jumpToSlide() {
+    var num = prompt('Jump to slide (1-' + total + '):', current + 1);
+    if (num !== null && !isNaN(num)) show(parseInt(num) - 1);
+  }
+
+  // Allow direct links like workshop-slides-hermes.html#93 for rehearsal/QA.
+  (function initFromHash() {
+    var n = parseInt((window.location.hash || '').replace('#', ''), 10);
+    if (!isNaN(n) && n >= 1 && n <= total) {
+      show(n - 1);
+    } else {
+      document.getElementById('counter').textContent = '1 / ' + total;
+    }
+  })();
+
+  // Stack slide reveal logic
+  let stackRevealed = 0;
+  function getStackSlideIndex() {
+    var el = document.getElementById('stack-slide');
+    return Array.from(slides).indexOf(el);
+  }
+  function revealNextStackItem() {
+    var items = document.querySelectorAll('#stack-items .stack-item');
+    if (stackRevealed < items.length) {
+      items[stackRevealed].style.display = 'block';
+      stackRevealed++;
+      return true; // consumed the keypress
+    }
+    // All items shown, reveal total
+    var totalEl = document.getElementById('stack-total');
+    if (totalEl && totalEl.style.display === 'none') {
+      totalEl.style.display = 'block';
+      return true;
+    }
+    return false; // nothing left to reveal, advance slide
+  }
+  function resetStack() {
+    stackRevealed = 0;
+    document.querySelectorAll('#stack-items .stack-item').forEach(function(el) {
+      el.style.display = 'none';
+    });
+    var totalEl = document.getElementById('stack-total');
+    if (totalEl) totalEl.style.display = 'none';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const lbOpen = document.getElementById('lightbox').classList.contains('open');
+    if (lbOpen) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') { e.preventDefault(); lbNext(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lbPrev(); }
+      return;
+    }
+    // Presenter remote support: Logitech R400/R500/R800/Spotlight map
+    // Next → PageDown / ArrowRight / Space / ArrowDown / Enter
+    // Prev → PageUp / ArrowLeft / ArrowUp / Backspace
+    // Blackout → B or .
+    // First → Home   Last → End
+    const nextKeys = ['ArrowRight', ' ', 'PageDown', 'ArrowDown', 'Enter'];
+    const prevKeys = ['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'];
+
+    if (nextKeys.includes(e.key)) {
+      e.preventDefault();
+      if (current === getStackSlideIndex()) {
+        if (revealNextStackItem()) return;
+      }
+      next();
+      return;
+    }
+    if (prevKeys.includes(e.key)) {
+      e.preventDefault();
+      if (current - 1 === getStackSlideIndex()) resetStack();
+      prev();
+      return;
+    }
+    if (e.key === 'Home') { e.preventDefault(); show(0); return; }
+    if (e.key === 'End')  { e.preventDefault(); show(total - 1); return; }
+    if (e.key === 'b' || e.key === 'B' || e.key === '.') {
+      e.preventDefault();
+      document.body.classList.toggle('blackout');
+      return;
+    }
+    if (e.key === 'Escape') {
+      const openProof = document.querySelector('.proof-modal.open');
+      if (openProof) { openProof.classList.remove('open'); return; }
+      document.body.classList.remove('blackout');
+      return;
+    }
+    if (e.key === 'n' || e.key === 'N') { document.body.classList.toggle('show-notes'); }
+  });
+
+  // Proof modal click handlers — open the real thing behind each claim
+  document.querySelectorAll('.claim[data-proof]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const id = a.getAttribute('data-proof');
+      const m = document.getElementById('proof-' + id);
+      if (m) m.classList.add('open');
+    });
+  });
+
+  // Make ALL slide images clickable for lightbox
+  document.querySelectorAll('.slide img').forEach(function(img) {
+    if (!img.classList.contains('gallery-img')) {
+      img.classList.add('gallery-img');
+    }
+    if (!img.onclick) {
+      img.onclick = function() { openLightbox(this); };
+    }
+    img.style.cursor = 'pointer';
+  });
+
+  // Lightbox
+  let lbImages = [];
+  let lbIndex = 0;
+
+  function openLightbox(img) {
+    // Scope to images in the current active slide first, fallback to all
+    var activeSlide = document.querySelector('.slide.active');
+    var slideImgs = Array.from(activeSlide.querySelectorAll('.gallery-img'));
+    if (slideImgs.length > 0) {
+      lbImages = slideImgs;
+    } else {
+      lbImages = [img];
+    }
+    lbIndex = lbImages.indexOf(img);
+    if (lbIndex === -1) lbIndex = 0;
+    showLbImage();
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function showLbImage() {
+    const img = lbImages[lbIndex];
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-caption').textContent = img.dataset.caption || '';
+    document.getElementById('lb-counter').textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+  }
+  function lbNext() {
+    lbIndex = (lbIndex + 1) % lbImages.length;
+    showLbImage();
+  }
+  function lbPrev() {
+    lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+    showLbImage();
+  }
+
+  function openStoryZoom(e, id) {
+    e.stopPropagation();
+    var el = document.getElementById(id);
+    if (el) openLightbox(el);
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  // Copy prompt text
+  function copyPrompt(btn) {
+    var box = btn.parentElement;
+    var text = box.innerText.replace(/^Copy\s*/, '').replace(/^Copied!\s*/, '');
+    text = text.replace(/^(Prompt:|Paste this:|Step 3: Paste this prompt)\s*/i, '').trim();
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Copy text on click for small prompt cards (Show me prompts)
+  function copyOnClick(el) {
+    var text = el.innerText.replace(/^Copied!\s*/, '').trim();
+    navigator.clipboard.writeText(text).then(function() {
+      var orig = el.style.borderColor;
+      el.style.borderColor = 'var(--green)';
+      var origText = el.querySelector('p').textContent;
+      el.querySelector('p').textContent = '✓ Copied!';
+      setTimeout(function() {
+        el.style.borderColor = orig || '';
+        el.querySelector('p').textContent = origText;
+      }, 1500);
+    });
+  }
+
+  // Auto-inject copy buttons into prompt boxes with real prompt content (skip small cards)
+  document.querySelectorAll('.prompt-box').forEach(function(box) {
+    if (box.querySelector('.copy-btn')) return;
+    var text = box.innerText.trim();
+    // Skip small 1-liner prompt cards (under 80 chars, like "Show me..." cards)
+    if (text.length < 80) {
+      box.style.cursor = 'pointer';
+      box.onclick = function(e) { e.stopPropagation(); copyOnClick(this); };
+      return;
+    }
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.onclick = function(e) { e.stopPropagation(); copyPrompt(this); };
+    box.appendChild(btn);
+  });
+
+
+  // Image safety: if an image fails, show a visible fallback instead of a blank slide.
+  document.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'padding:18px;border:2px dashed #d35c37;border-radius:14px;background:#fff3e8;color:#6d2d1b;font:700 16px Inter,sans-serif;text-align:center;max-width:90%;';
+      box.textContent = 'Image missing: ' + (img.getAttribute('src') || 'unknown');
+      img.replaceWith(box);
+    }, { once: true });
+  });
+</script>
+
+<!-- Lightbox overlay -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <button onclick="event.stopPropagation(); lbPrev();" style="position:absolute; left:20px; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:32px; width:50px; height:50px; border-radius:50%; cursor:pointer;">&larr;</button>
+  <div onclick="event.stopPropagation();" style="display:flex; flex-direction:column; align-items:center;">
+    <img id="lb-img" src="" alt="" />
+    <p class="lightbox-caption" id="lb-caption"></p>
+    <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-top:4px;" id="lb-counter"></p>
+  </div>
+  <button onclick="event.stopPropagation(); lbNext();" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:32px; width:50px; height:50px; border-radius:50%; cursor:pointer;">&rarr;</button>
+</div>
+
+</body>
+</html>
